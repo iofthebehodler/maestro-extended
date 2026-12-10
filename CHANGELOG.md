@@ -1,0 +1,41 @@
+# Changelog
+
+## v116 — initial public release candidate
+
+A cumulative summary of the changes relative to Maestro v10, rather than a reconstruction of every intermediate development build.
+
+### Interface
+
+- Replaced the original illustrated performance page with a compact two-group, circular tile display corresponding to the physical keys.
+- Added chord-quality and melody-note color coding, chord-note counts and a central chord readout.
+- Introduced a cached circular renderer with custom scalable glyph masks and adaptive label fitting.
+- Refined selection outlines, muted-state styling, chord abbreviations, preset and Humanize header spacing, and Red-held settings labels.
+- Right-hand Melody selection reflects held physical keys; the pending chord-assignment state uses a pulsing outline and PUSH prompt.
+
+### Harmony and melody
+
+- Added 11th and 13th chord extensions, supporting up to seven notes in a voicing.
+- Expanded register options from seven conventional states to 19 states, adding open, drop-2, drop-3 and spread families.
+- Added a voice-leading proximity preference to harmonic suggestions while retaining the original chord library.
+- Added five Melody allocation methods: Scale, Extend, Blues, Approach and Hybrid. White keys remain chord-tone keys.
+- Added chromatic root editing using Shift and the right-hand physical keys.
+
+### Performance and editing
+
+- Added Bass + Chord playback alongside the original Chord, Bass and Arp modes.
+- Added independent per-slot octave offsets, preserving them when the shared octave changes.
+- Added staged Field suggestion assignment, Grey confirmation and Blue cancellation; the staged copy expires after four seconds.
+- Added left-slot clearing and restoration through the Blue encoder.
+- Refined note-release handling and current-state persistence for the extended feature set.
+
+### Compatibility and distribution
+
+- Retains Maestro's existing internal identifier, saved-progression folder and original chord library.
+- Reads older saved progressions without per-slot octave offsets; new settings may not be compatible with older builds when downgrading.
+- Intended distribution is a ready-to-install `maestro.pack` plus selected modification source, rather than a full upstream source release.
+
+### Validation status
+
+- v116 is the version identified by the supplied pack recipe.
+- The source supplement's independent circular-renderer test passed 945 chord-label combinations and checked all 24 tile positions for overlap.
+- The complete compiled pack and its supported open-field version range require release verification. The standalone renderer test does not constitute full hardware validation.

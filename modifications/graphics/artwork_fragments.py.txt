@@ -1,0 +1,115 @@
+# Integration excerpts from v116 maestro_art.py; not a standalone script.
+
+# v13: Four evenly spaced rows. Preserve the physical-key-to-slot mapping.
+# Approved row swap: old third, old fourth, old first, old second.
+# Each row has exactly 5px horizontal gutters and 6px vertical gutters.
+GRID_WIDTH, GRID_HEIGHT, GRID_GAP = 53, 39, 4
+GRID_ROWS = ((1, 3, 5), (0, 2, 4, 6), (8, 10), (7, 9, 11))
+GRID_BOXES = [None] * 24
+for side, left in ((0, 2), (1, 254)):
+    for row, keys in enumerate(GRID_ROWS):
+        total = len(keys) * GRID_WIDTH + (len(keys) - 1) * GRID_GAP
+        start = left + (224 - total) / 2.0
+        y = 43 + row * (GRID_HEIGHT + 6)
+        for col, k in enumerate(keys):
+            GRID_BOXES[side * 12 + k] = (start + col * (GRID_WIDTH + GRID_GAP), y, GRID_WIDTH, GRID_HEIGHT)
+assert all(b is not None for b in GRID_BOXES)
+# v60: reuse the hidden original plate/board text pairs and choir note
+# placeholders. Two root sizes and three suffix sizes per slot, with no
+# new picture parts. The root sizes both use the original scale marks.
+GRID_ROOT_LARGE = [W_LEFT + 2*k for k in range(24)] + [W_BOARD]
+GRID_ROOT_SMALL = list(range(W_GRID, W_GRID_CENTER + 1))
+GRID_SUFFIX_LARGE = [i+1 for i in GRID_ROOT_LARGE]
+GRID_SUFFIX_MEDIUM = list(range(W_GRID_SUFFIX, W_GRID_SUFFIX+25))
+GRID_SUFFIX_SMALL = list(range(W_NOTE, W_NOTE+24)) + [W_BOARD_SMALL]
+GRID_TEXT_FAMILIES = (GRID_ROOT_LARGE, GRID_ROOT_SMALL, GRID_SUFFIX_LARGE,
+                      GRID_SUFFIX_MEDIUM, GRID_SUFFIX_SMALL)
+GRID_TEXT_SLOT = {i:k for family in GRID_TEXT_FAMILIES for k,i in enumerate(family)}
+assert len(GRID_TEXT_SLOT) == 125
+
+def grid_text_place(k):
+    if k == 24:
+        return 264.0, 166.0, 100.0
+    x,y,w,h = GRID_BOXES[k]
+    return x+w/2.0, y+26.0, w-6.0
+
+# v75: OP-1 Field native-inspired tile palette.
+# Left-hand chord families:
+#   0 major      -> neutral grey
+#   1 minor      -> Field blue
+#   2 dominant   -> Field ochre/brown
+#   3 diminished -> muted Field red
+#   4 suspended  -> pale sage/ivory
+#   6 empty      -> darker neutral grey
+# Melody-mode right-hand families are remapped in build_maestro_page.cpp to reuse these chord colours:
+#   other in-key note -> red (3)
+#   chromatic note    -> blue (1)
+#   chord tone        -> grey (5, same hue as major)
+GRID_PALETTE = ['#8A8B8A', '#4A7A98', '#A18147', '#76648C', '#4A8281', '#538768', '#626266']  # last: empty slots
+# Left-hand chords get darker versions of their original hue when muted.
+# Blending toward the near-black display background keeps the chord families identifiable.
+def dim_grid_colour(colour):
+    weight = 0.65
+    base = (12, 15, 19)
+    rgb = [int(colour[i:i + 2], 16) for i in (1, 3, 5)]
+    return "#%02X%02X%02X" % tuple(round(base[k] * (1 - weight) + rgb[k] * weight) for k in range(3))
+
+GRID_PALETTE_MUTED = ['#616364', '#36576D', '#715C37', '#544966', '#365E5E', '#3C604E', '#46484C']  # Preserve v54 muted fills exactly.
+GRID_PALETTE_ALL = GRID_PALETTE + GRID_PALETTE_MUTED
+
+def new_grid():
+    # Opaque cover conceals the original animated art, which remains available underneath
+    # for a reversible migration. New tiles are pure SVG parts controlled by the page.
+    # Extend the opaque overlay three pixels upward to hide the old board's top border at y=38.
+    pieces = [box(0, 36, 480, 188, BG)]
+    for i, (x, y, w, h) in enumerate(GRID_BOXES):
+        for c, colour in enumerate(GRID_PALETTE_ALL):
+            pieces.append(group(part("tilepaint", i * 14 + c), rounded(x, y, w, h, 3.0, colour)))
+        for d in range(7):
+            dx = x + w / 2.0 + (d - 3.0) * 6.0
+            pieces.append(group(part("tiledot", i * 7 + d), dot(dx, y + h - 6.1, 2.0, "#141414")))
+        # Custom lowercase flat (the firmware text renderer forces case).
+        cx = x + w / 2.0
+        fy = y + 5.0
+        # Slender upright, open rounded bowl. The original had a compressed little hook.
+        flat_path = ("M%s,%sV%s" % (num(cx), num(fy), num(fy + 13.0)) +
+                     "M%s,%sC%s" % (num(cx), num(fy + 6.0),
+                         to(cx + 8.0, fy + 3.3, cx + 8.0, fy + 13.0, cx, fy + 13.0)))
+        pieces.append(group(part("gridflat", i), stroked(flat_path, "#101318", 1.35)))
+        pieces.append(group(part("tileoutline", i), rounded(x - 0.8, y - 0.8, w + 1.6, h + 1.6, 3.4,
+                                                                   "none", "#EAF8FF", 1.7)))
+    # Draw all reused labels above the opaque overlay, not behind it.
+    for family in GRID_TEXT_FAMILIES:
+        pieces.extend(text(i, grid=True) for i in family)
+    # The central readout also uses a custom lowercase flat.
+    cx, fy = 240.0, 140.0
+    flat_path = ("M%s,%sV%s" % (num(cx), num(fy), num(fy + 28)) +
+                 "M%s,%sC%s" % (num(cx), num(fy + 13),
+                     to(cx + 15, fy + 8, cx + 16, fy + 28, cx, fy + 28)))
+    pieces.append(group(part("gridflat", 24), stroked(flat_path, "#83C9F2", 2.0)))
+    # Seven nonmoving art groups: each contains a complete centered row.
+    # Select only the one matching the chord's note count at runtime.
+    # This preserves v33's object layout and avoids runtime movement.
+    for d in range(7):
+        count = d + 1
+        positions = [264.0 + (i - (count - 1) / 2.0) * 9.3 for i in range(count)]
+        pieces.append(group(part("centerdot", d),
+                            *(dot(x, 177.0, 2.0, "#83C9F2") for x in positions)))
+    return group(part("overlay"), *pieces)
+
+def slim_body():
+    # Only the currently visible interface; retain original IDs and hierarchy.
+    drawn = box(0, 0, 480, 224, BG, part("ground")) + group(PAGE, top_row(), new_grid())
+    tree = ET.fromstring("<svg>" + drawn + "</svg>")
+    for parent in tree.iter():
+        for child in list(parent):
+            name = child.get("id", "")
+            # The circular tiles are rendered as cached framebuffer blocks. Keep only the
+            # native top row and the central chord's five text slots / marks / dot groups.
+            centre_words = {part("word", family[24]) for family in GRID_TEXT_FAMILIES}
+            if (name == "ms_feel" or name.startswith("ms_gridflat") or
+                name.startswith(("ms_tilepaint", "ms_tiledot", "ms_tileoutline")) or
+                (name.startswith("ms_word") and name in {part("word", i) for i in GRID_TEXT_SLOT}
+                 and name not in centre_words)):
+                parent.remove(child)
+    return "".join(ET.tostring(e, encoding="unicode", short_empty_elements=True) for e in tree)

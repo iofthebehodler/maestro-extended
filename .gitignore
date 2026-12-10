@@ -1,0 +1,17 @@
+# Local metadata and build/development files
+.DS_Store
+__MACOSX/
+.venv/
+__pycache__/
+*.pyc
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.bak
+*.swp
+*.tmp
+build/
+out/
+versions/
+.env
