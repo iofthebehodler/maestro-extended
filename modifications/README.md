@@ -1,6 +1,8 @@
-# Maestro v116 — selected modification source
+# Maestro Extended — selected modification source
 
 This directory is a conservative source supplement for the modified Maestro pack for open-field on the OP-1 Field. It is **not** the complete Maestro source tree and cannot build the pack on its own. The intended installation artifact is the separately distributed compiled `maestro.pack`, subject to confirmed redistribution permission.
+
+The existing excerpts document the v116 baseline; [v121 additions](v121-changes.md) document the subsequent menu, control and rate changes. They are not a complete or independently buildable source tree.
 
 ## Contents
 
@@ -25,4 +27,4 @@ The test writes a synthetic `circle84-preview.ppm` in the working directory. To 
 
 ## Attribution and distribution
 
-Based on Maestro v10 by the original open-field-packs developer (https://github.com/LaP0573/open-field-packs). The v116 custom branch adds the modifications described here. The original Maestro source archive was privately supplied and is not part of this distribution. This review candidate is not a license grant: obtain confirmation of redistribution permission and retain any required notices before publishing the compiled pack or source excerpts.
+Based on Maestro v10 by the original open-field-packs developer (https://github.com/LaP0573/open-field-packs). The v116 custom branch adds the modifications described here. The original Maestro source archive was privately supplied and is not part of this distribution. The maintainer reports that Faust granted permission to distribute the compiled derivative and selected modifications; see the repository license and audit.

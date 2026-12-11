@@ -61,3 +61,7 @@ The chord-library header is byte-identical in the two archives. All full files c
 - Fresh v116 documentation was prepared and the four screenshot references were added.
 - The pack retains the original `maestro` identifier and is documented as a replacement install.
 - The local pack has not been independently inspected or hardware-tested as part of this audit. The compiled derivative contains original implementation code; excluding the source files does not prevent binary analysis.
+
+## v121 publication update
+
+Compared the private v116 and v121 source archives. The original library header and harmony implementation are byte-identical. The public update contains documentation, two supplied device screenshots and selected new header/rate/control excerpts only; it does not contain the private archives, original selection implementation, full modules or generated tables. Older excerpts are retained as the v116 baseline. The tested compiled v121 pack is to be supplied from the maintainer’s local build.

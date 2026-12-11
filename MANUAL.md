@@ -1,14 +1,14 @@
 # Maestro Extended — User manual
 
-Version 116 · OP-1 Field / open-field
+Version 121 · OP-1 Field / open-field
 
 ## 1. Getting started
 
 Install `maestro.pack` as described in the [README](README.md). Select a synth sound, hold Shift and press the sequencer key to select MAESTRO. Press the sequencer key to toggle it on or off. After a restart, the sequencer starts off; the saved settings are restored separately.
 
-The 24 physical keys are divided into two groups of 12. The left group holds a progression of chords; the right group changes function between FIELD and MELODY. Each circular tile corresponds to a key.
+The 24 physical keys are divided into two groups of 12. The left group holds a progression of chords; the right group changes function between CHORDS and MELODY. Each circular tile corresponds to a key.
 
-The header normally displays the musical key, preset name and number, Humanize value and FIELD or MELODY. BASS, ARP or B+CH appears when the corresponding playback mode is selected. Ordinary chord mode has no extra red playback label.
+The header normally displays the musical key, preset name and number, black-key method, playback mode (when BASS, B+CH or ARP), and CHORDS or MELODY. Ordinary chord playback has no extra red playback label. The header values share a fixed font size; the red values are plain text. HOLD is shown in the Shift menu only.
 
 ## 2. Main controls
 
@@ -16,16 +16,14 @@ The header normally displays the musical key, preset name and number, Humanize v
 | --- | --- | --- |
 | Blue | Musical key (24 major/minor choices) | Restore selected chord, restore the most recently cleared slot, or cancel a pending assignment |
 | Ochre | Preset or saved progression | Open preset browser; hold to save a new progression |
-| Grey | Humanize (0–100) | Retrigger held chords, or confirm a pending assignment |
-| Red | CHORD → BASS → ARP → BASS + CHORD | Switch FIELD / MELODY |
+| Grey | Black-key Melody method | Retrigger held chords, or confirm a pending assignment |
+| Red | CHORD → BASS → BASS + CHORD → ARP | Switch CHORDS / MELODY |
 
-Changing the musical key transposes the chords relative to the new tonic. Humanize introduces variation in timing and velocity during chord playback.
+Changing the musical key transposes the chords relative to the new tonic. FEEL (humanize) introduces variation in timing and velocity during chord playback; hold Red and turn Grey to adjust it.
 
-## 3. FIELD and MELODY
+## 3. CHORDS and MELODY
 
-### FIELD
-
-![Field mode](screenshots/field.png)
+### CHORDS
 
 Play a left-hand key to sound its chord and make it the harmonic reference. The right side offers twelve related chord suggestions; play them to audition them. White-key suggestions favor the selected key, while black-key suggestions explore outside it. The suggestion library is inherited from the original Maestro; this edition also incorporates a voice-leading preference when ranking suggestions.
 
@@ -35,19 +33,17 @@ Play a left-hand key to sound its chord and make it the harmonic reference. The 
 
 Press Red to change the right-hand side into a melodic keyboard. Play a left chord to change the reference harmony. The right-hand white keys ascend through its chord tones; black keys supply additional notes. Each group ascends independently, so the complete right-hand keyboard is not necessarily one continuous ascending scale.
 
-Hold Red and turn Grey to choose the black-key allocation method:
-
-![Melody method settings](screenshots/melody-settings.png)
+Turn Grey on the main menu to choose the black-key allocation method. This setting is accessible in both CHORDS and MELODY; it affects the right-hand black keys in MELODY.
 
 | Method | Behavior |
 | --- | --- |
 | SCALE | Other notes of the selected key; chord tones are used as a fallback if necessary |
 | EXTEND | Chord extensions and tensions, with preferences based on the harmony and key |
 | BLUES | Chord-quality-dependent blues-oriented note choices |
-| APPROACH | Non-chord notes close to chord tones, favoring semitone approaches |
+| APPR (Approach) | Non-chord notes close to chord tones, favoring semitone approaches |
 | HYBRID | A combination of extension, approach and blues choices |
 
-The Melody method is retained in the current state. In BASS, B+CH and ARP, the unshifted Red-held Grey encoder controls the Melody method instead of swing whenever MELODY is active. Switch temporarily to FIELD to adjust swing.
+The Melody method is retained in the current state. FEEL is now on Red-held Grey; swing and span are on the Shift + Red-held layer, as described in section 6.
 
 ## 4. Reading the display
 
@@ -114,7 +110,7 @@ R, I1 and I2 mean root position, first inversion and second inversion. Open and 
 
 ### Assign a suggestion to the left side
 
-1. Enter FIELD mode.
+1. Enter CHORDS mode.
 2. Hold the desired right-hand chord key and tap the left-hand destination key. The destination is not played or overwritten yet.
 3. The destination outline pulses and `PUSH` appears in the header.
 4. Press Grey within four seconds to commit the assignment. The slot flashes to confirm.
@@ -123,7 +119,7 @@ Press Blue with no left-hand key held to cancel, or allow the request to expire.
 
 ### Clear or restore
 
-- Hold a left-hand chord key and press Blue to clear that slot (without a Field suggestion held).
+- Hold a left-hand chord key and press Blue to clear that slot (without a Chord suggestion held).
 - Press Blue with no key held to restore the most recently cleared slot to its loaded preset value. If no cleared slot is awaiting restoration, Blue restores the currently selected chord.
 - Shift + Ochre press reloads all twelve chords and slot octave offsets from the loaded progression.
 
@@ -135,11 +131,11 @@ Press Blue with no left-hand key held to cancel, or allow the request to expire.
 | Shift + left/right arrow, no left chord key held | Shared chord octave, −3 to +3 |
 | Hold a left-hand chord + Shift + left/right arrow | Offset that slot by −2 to +2 octaves relative to the shared chord octave |
 
-If several left keys are held, the most recently struck one is edited. Shared octave changes retain individual offsets. Shared octave also affects Field suggestions. The register/voicing setting and octave offsets can be combined.
+If several left keys are held, the most recently struck one is edited. Shared octave changes retain individual offsets. Shared octave also affects Chord suggestions. The register/voicing setting and octave offsets can be combined.
 
 ## 6. Performance and playback
 
-Turn Red to choose the playback mode. A quick Red press switches FIELD/MELODY independently of playback mode. Hold Red to display and adjust the current playback settings; hold Shift and Red together for the secondary layer.
+Turn Red to choose the playback mode. A quick Red press switches CHORDS/MELODY independently of playback mode. Hold Red to display and adjust the current playback settings; hold Shift and Red together for the secondary layer.
 
 | Gesture | Function |
 | --- | --- |
@@ -155,9 +151,9 @@ HOLD sustains the last left chord until the next one is played. Mute can be used
 | --- | --- |
 | Blue | Strum: 0–250 ms, in 5 ms steps |
 | Ochre | Low-high, high-low, alternate, outside-in, inside-out, random |
-| Grey | Melody method (in MELODY) |
+| Grey | FEEL (humanize): 0–100 |
 
-Humanize is set with Grey on the main page.
+FEEL remains available on Grey when Shift and Red are held together in ordinary chord playback.
 
 ### BASS and BASS + CHORD (B+CH)
 
@@ -167,10 +163,10 @@ BASS substitutes a bass part for the chord. B+CH plays the chord and a bass part
 | --- | --- | --- |
 | Blue | Pattern | Bass octave −2 to +5 |
 | Ochre | Rate | Source note: chord's lowest, root, 3rd, 5th, 7th |
-| Grey | Swing 0–100 (FIELD); Melody method (MELODY) | — |
+| Grey | FEEL 0–100 | Swing 0–100 |
 | Red | Length 10–100% | — |
 
-Patterns: HOLD, PULSE, ROOT-FIFTH, OCTAVE, WALK, 1-5-8-5, ARPEGGIO, TRESILLO, OFFBEAT. Rates: 1/4, 1/8, 1/8T (triplet), 1/16. Length controls how much of the scheduled duration the note occupies; the sustained HOLD pattern does not behave like repeated short pulses.
+Patterns: HOLD, PULSE, ROOT-FIFTH, OCTAVE, WALK, 1-5-8-5, ARPEGGIO, TRESILLO, OFFBEAT. Rates, slow to fast: 1/2, 1/4, 1/4T, 1/8, 1/8T, 1/16, 1/16T, 1/32, 1/32T (T denotes triplets). Length controls how much of the scheduled duration the note occupies; the sustained HOLD pattern does not behave like repeated short pulses.
 
 ### ARP
 
@@ -180,21 +176,21 @@ The arpeggiator follows the newest held chord and the instrument's tempo.
 | --- | --- | --- |
 | Blue | Pattern | Note set: CHORD, +9, POWER, SHELL, PENTA |
 | Ochre | Rate | Octave −2 to +2 |
-| Grey | Swing 0–100 (FIELD); Melody method (MELODY) | Span 1–3 octaves |
+| Grey | FEEL 0–100 | CHORDS: span 1–3 octaves; MELODY: swing 0–100 |
 | Red | Gate 5–100% | CARRY or RESTART on chord change |
 
-Patterns: UP, DOWN, UP-DOWN, CONVERGE, DIVERGE, THUMB, PINKY, UP IN 3RDS, RANDOM, SHUFFLE, WALK. Rates are the same as in BASS. Gate determines the fraction of each step occupied by the note. CARRY preserves arpeggio continuity across chord changes; RESTART starts the pattern again.
+Patterns: UP, DOWN, UP-DOWN, CONVERGE, DIVERGE, THUMB, PINKY, UP IN 3RDS, RANDOM, SHUFFLE, WALK. Rates are the same as in BASS. To change arpeggiator span, select CHORDS before holding Shift + Red; to change swing, select MELODY first. Gate determines the fraction of each step occupied by the note. CARRY preserves arpeggio continuity across chord changes; RESTART starts the pattern again.
 
 ## 7. Presets and saved progressions
 
 The original set browser remains available. Press Ochre briefly to open it. Turn Blue to navigate the filters and press Blue to toggle a filter; turn Ochre to navigate matching sets and press it to load. Grey or Red closes the browser. MINE and family filters are inclusive; mood filters narrow the results. With no filters enabled, everything is listed.
 
-To save a progression, hold Ochre for approximately 0.8 seconds. The first available slot is used; there are 64 slots. `SAVED!` indicates success and `NOT SAVED` indicates failure. The saved file includes the twelve chords, their per-slot octave offsets, musical key, Humanize, Hold and playback mode. Shared octave, Melody method and detailed playback settings belong to the current state, not to each saved progression.
+To save a progression, hold Ochre for approximately 0.8 seconds. The first available slot is used; there are 64 slots. `SAVED!` indicates success and `NOT SAVED` indicates failure. The saved file includes the twelve chords, their per-slot octave offsets, musical key, FEEL (humanize), Hold and playback mode. Shared octave, Melody method and detailed playback settings belong to the current state, not to each saved progression.
 
-The `maestro` folder contains numbered JSON progression files. Back them up in disk mode, and delete an unwanted file to free a slot. Current settings are stored separately by the pack in `maestro-state`. Older progression files without octave offsets load with zero offsets. Back up both folders where accessible before switching versions; compatibility when downgrading to original Maestro is not guaranteed.
+The `maestro` folder contains numbered JSON progression files. Back them up in disk mode, and delete an unwanted file to free a slot. Current settings are stored separately by the pack in `maestro-state`. Older progression files without octave offsets load with zero offsets. Back up both folders where accessible before switching versions; compatibility when downgrading to original Maestro is not guaranteed. **Rate compatibility:** v118 renumbered the saved bass and arp rate IDs from 0–3 to 0–8 in slow-to-fast order without migration. Recheck any existing saved bass/arp rate settings after upgrading from v117 or earlier.
 
 ## 8. Removing the pack and troubleshooting
 
 See the [README](README.md) for installation, replacement and recovery. Remove the compiled file from the `packs` directory and restart to remove the sequencer. Saved progressions are separate from the pack itself. If the loader reports a pack left out, check that there is only one installed pack with the internal name `maestro` and that your open-field/base version is compatible. If the unit will not start normally, hold Help while powering on to bypass all packs for that boot.
 
-This manual describes the v116 source implementation. Full device-level regression testing and the exact minimum compatible open-field release have not been independently verified for this edition.
+This manual describes the v121 source implementation. The maintainer has tested v121 on an OP-1 Field running OS 1.7.3. Full device-level regression testing and the exact minimum compatible open-field release have not been independently established.

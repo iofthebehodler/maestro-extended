@@ -1,5 +1,16 @@
 # Changelog
 
+## v121 — menu and performance refinements (v117–v121)
+
+- Removed red capsules and the HOLD indicator dot; all three menus use a uniform 12-pixel header font and baseline, with greater separation between the red playback and mode labels.
+- Renamed FIELD to CHORDS and APPROACH to APPR.
+- Moved black-key allocation to the main Grey encoder and Humanize (now FEEL) to Red-held Grey; relocated swing and span to the secondary settings layer.
+- Red playback order: CHORD, BASS, B+CH, ARP; persisted playback-mode IDs are unchanged.
+- Added 1/2, 1/4T, 1/16T, 1/32 and 1/32T to bass/arp rates. Rate IDs now follow musical order (0–8); saved rate IDs from v117 and earlier are not migrated.
+- Updated the manual and supplied device screenshots. Maintainer reports successful hardware testing on OS 1.7.3.
+- Original chord library and harmonic selection implementation remain private.
+
+
 ## v116 — initial public release candidate
 
 A cumulative summary of the changes relative to Maestro v10, rather than a reconstruction of every intermediate development build.
