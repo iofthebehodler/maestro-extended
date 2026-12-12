@@ -6,9 +6,9 @@ Play complete chords with single keys, explore harmonic suggestions, build custo
 
 **Release: v126** · OP-1 Field OS 1.7.3 · No compilation required
 
-| MELODY — main menu | SHIFT — chord editing |
+| MELODY — main menu | CHORDS — main menu |
 | --- | --- |
-| ![Melody mode, v121](screenshots/melody.png) | ![Shift chord editing, v121](screenshots/chord-edit.png) |
+| ![Melody mode, v126](screenshots/melody.png) | ![Chords mode, v126](screenshots/chords.png) |
 
 *Screenshots above are from v121; v126 uses the revised chord labels and dot-free tiles described below.*
 
