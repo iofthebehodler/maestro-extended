@@ -65,3 +65,7 @@ The chord-library header is byte-identical in the two archives. All full files c
 ## v121 publication update
 
 Compared the private v116 and v121 source archives. The original library header and harmony implementation are byte-identical. The public update contains documentation, two supplied device screenshots and selected new header/rate/control excerpts only; it does not contain the private archives, original selection implementation, full modules or generated tables. Older excerpts are retained as the v116 baseline. The tested compiled v121 pack is to be supplied from the maintainer’s local build.
+
+## v124 publication update
+
+The v121 and v124 private chord library, harmony, playback and general tables are byte-identical. This update includes only the new graphics files (renderer, generated masks, generator, display-only suffix table and synthetic host test), documentation and selected display integration excerpts. Full upstream modules, private chord data, rank/selection code, build recipes and source archives are excluded. The compiled release must be supplied from the maintainer’s local build.

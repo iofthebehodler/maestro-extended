@@ -4,15 +4,17 @@ An expanded edition of Maestro, the chord and melody sequencer for the Teenage E
 
 Play complete chords with single keys, explore harmonic suggestions, build custom progressions and improvise melodies. Maestro Extended retains the original chord-set library and adds a redesigned interface, deeper chord editing and more performance options.
 
-**Release: v121** · OP-1 Field OS 1.7.3 · No compilation required
+**Release: v124** · OP-1 Field OS 1.7.3 · No compilation required
 
 | MELODY — main menu | SHIFT — chord editing |
 | --- | --- |
 | ![Melody mode, v121](screenshots/melody.png) | ![Shift chord editing, v121](screenshots/chord-edit.png) |
 
+*Screenshots above are from v121; v124 uses the revised chord labels and dot-free tiles described below.*
+
 ## Features
 
-- Circular, color-coded chord and melody tiles aligned with the physical keyboard, with a central chord readout and note-count indicators.
+- Circular, color-coded chord and melody tiles aligned with the physical keyboard, with conventional chord notation, adaptive two-line labels for long suspended and added-ninth chords, and note-count indicators only beneath the central chord readout.
 - **CHORDS:** twelve chord suggestions derived from the selected left-hand chord.
 - **MELODY:** chord tones on the right-hand white keys, with five methods for allocating complementary notes to the black keys.
 - Chord extensions through the 13th, plus 19 inversion/register and voicing choices, including open, drop-2, drop-3 and spread voicings.
@@ -32,7 +34,7 @@ Download `maestro.pack` from the [Releases](https://github.com/iofthebehodler/ma
 
 Alternatively, the open-field installation page can accept local pack files via its pack controls.
 
-**This is a replacement, not a separate sequencer:** v121 uses the same internal `maestro` identifier as the original. Do not install both simultaneously, even under different filenames. The original v10 documentation specifies open-field 0.14 or later; the minimum compatible release for v121 has not been independently established. Use a compatible, up-to-date open-field/base installation and consult the release notes for tested versions.
+**This is a replacement, not a separate sequencer:** v124 uses the same internal `maestro` identifier as the original. Do not install both simultaneously, even under different filenames. The original v10 documentation specifies open-field 0.14 or later; the minimum compatible release for v124 has not been independently established. Use a compatible, up-to-date open-field/base installation and consult the release notes for tested versions.
 
 If startup fails, hold the Help (speech bubble) key while powering on to start without packs. You can then remove or replace the file in disk mode. Back up your progressions before changing versions; newer chord and voicing options may not be understood by the original pack. v118 introduced new rate IDs, so recheck saved bass and arpeggiator rates when upgrading from v117 or earlier.
 

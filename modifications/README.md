@@ -2,7 +2,7 @@
 
 This directory is a conservative source supplement for the modified Maestro pack for open-field on the OP-1 Field. It is **not** the complete Maestro source tree and cannot build the pack on its own. The intended installation artifact is the separately distributed compiled `maestro.pack`, subject to confirmed redistribution permission.
 
-The existing excerpts document the v116 baseline; [v121 additions](v121-changes.md) document the subsequent menu, control and rate changes. They are not a complete or independently buildable source tree.
+The historical integration excerpts document the v116 baseline; [v121 additions](v121-changes.md) document menu, control and rate changes. [v124 additions](v124-changes.md) document the notation and layout changes. The standalone graphics renderer, masks, generator and test in `graphics/` are updated to v124. They are not a complete or independently buildable source tree.
 
 ## Contents
 
@@ -23,8 +23,8 @@ c++ -std=c++11 -O2 tests/circle_renderer_test.cpp -o /tmp/maestro-circle-test
 /tmp/maestro-circle-test
 ```
 
-The test writes a synthetic `circle84-preview.ppm` in the working directory. To regenerate the masks, run `python3 maestro/circle_glyphs.py` from `graphics/`. Neither procedure requires the original Maestro code.
+The test writes a synthetic `circle124-preview.ppm` in the working directory. To regenerate the masks, run `python3 maestro/circle_glyphs.py` from `graphics/`. Neither procedure requires the original Maestro code.
 
 ## Attribution and distribution
 
-Based on Maestro v10 by the original open-field-packs developer (https://github.com/LaP0573/open-field-packs). The v116 custom branch adds the modifications described here. The original Maestro source archive was privately supplied and is not part of this distribution. The maintainer reports that Faust granted permission to distribute the compiled derivative and selected modifications; see the repository license and audit.
+Based on Maestro v10 by the original open-field-packs developer (https://github.com/LaP0573/open-field-packs). The custom branch adds the modifications described here. The original Maestro source archive was privately supplied and is not part of this distribution. The maintainer reports that Faust granted permission to distribute the compiled derivative and selected modifications; see the repository license and audit.

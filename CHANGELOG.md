@@ -1,5 +1,13 @@
 # Changelog
 
+## v124 — chord notation and tile legibility (v122–v124)
+
+- v122: adopted conventional case-sensitive chord notation (`m`, `M7`, `mM7`, `°`, `ø`, `add9`, `sus`, `sus2`), removed tile note-count dots and retained the central count. Added adaptive single- and two-line suspended labels and a matching central bitmap readout.
+- v123: capped one- to three-character chord tile labels at 19 pixels for more consistent visual proportions.
+- v124: extended conditional two-line fitting to added-ninth chords, including `Abmadd9`.
+- No changes to the chord library, harmony engine, playback or saved progression formats.
+- Standalone host renderer tests cover 1,008 chord labels and all 24 tile positions.
+
 ## v121 — menu and performance refinements (v117–v121)
 
 - Removed red capsules and the HOLD indicator dot; all three menus use a uniform 12-pixel header font and baseline, with greater separation between the red playback and mode labels.
