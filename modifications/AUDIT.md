@@ -69,3 +69,7 @@ Compared the private v116 and v121 source archives. The original library header 
 ## v124 publication update
 
 The v121 and v124 private chord library, harmony, playback and general tables are byte-identical. This update includes only the new graphics files (renderer, generated masks, generator, display-only suffix table and synthetic host test), documentation and selected display integration excerpts. Full upstream modules, private chord data, rank/selection code, build recipes and source archives are excluded. The compiled release must be supplied from the maintainer’s local build.
+
+## v126 publication update
+
+Compared v126 against v124 and v121. The private library, harmony implementation and general tables are byte-identical. The player and page modules changed in v125 for display history; neither complete module nor the private header is distributed. Only the new last-played UI helper, synthetic test, minimal test-only types, new sizing rule and explanatory documentation are included. No private archives, complete player, chord library or harmonic selection algorithm are present. The compiled pack must be supplied from the local build.

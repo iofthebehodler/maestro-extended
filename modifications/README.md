@@ -2,7 +2,7 @@
 
 This directory is a conservative source supplement for the modified Maestro pack for open-field on the OP-1 Field. It is **not** the complete Maestro source tree and cannot build the pack on its own. The intended installation artifact is the separately distributed compiled `maestro.pack`, subject to confirmed redistribution permission.
 
-The historical integration excerpts document the v116 baseline; [v121 additions](v121-changes.md) document menu, control and rate changes. [v124 additions](v124-changes.md) document the notation and layout changes. The standalone graphics renderer, masks, generator and test in `graphics/` are updated to v124. They are not a complete or independently buildable source tree.
+The historical integration excerpts document the v116 baseline; [v121 additions](v121-changes.md) document menu, control and rate changes. [v124 additions](v124-changes.md) document the notation and layout changes. [v126 additions](v126-changes.md) document the last-played state and dominant seventh sizing. The standalone graphics renderer and tests in `graphics/` are updated to v126. They are not a complete or independently buildable source tree.
 
 ## Contents
 
@@ -23,7 +23,16 @@ c++ -std=c++11 -O2 tests/circle_renderer_test.cpp -o /tmp/maestro-circle-test
 /tmp/maestro-circle-test
 ```
 
-The test writes a synthetic `circle124-preview.ppm` in the working directory. To regenerate the masks, run `python3 maestro/circle_glyphs.py` from `graphics/`. Neither procedure requires the original Maestro code.
+The test writes a synthetic `circle126-preview.ppm` in the working directory. To regenerate the masks, run `python3 maestro/circle_glyphs.py` from `graphics/`. Neither procedure requires the original Maestro code.
+
+For the display-history test (from `graphics/`):
+
+```sh
+c++ -std=c++11 -O2 -I tests/host_stub tests/last_played_test.cpp -o /tmp/maestro-last-played-test
+/tmp/maestro-last-played-test
+```
+
+The test-only stub contains synthetic minimal display types, not the private Maestro header.
 
 ## Attribution and distribution
 

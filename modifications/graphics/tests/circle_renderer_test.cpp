@@ -30,6 +30,7 @@ int main(){
         char joined[32];snprintf(joined,sizeof joined,"%s%s",l.top,l.bottom);
         char expected[32];snprintf(expected,sizeof expected,"%s%s",root,suffix);assert(!strcmp(joined,expected));
         if(strlen(expected)<=3) assert(l.h<=19);
+        if(!strcmp(suffix,"7")) assert(l.h==17 && !l.bottom[0]);
         if(l.bottom[0]){++stacked;assert(strstr(suffix,"sus") || strstr(suffix,"add9"));w=circle_width(l.bottom,l.h);assert(circle_box_fits((51-w)/2,w,l.bottom_baseline,l.h));assert(l.bottom_baseline-l.h>=l.baseline);}
         if(l.h<min)min=l.h;
         if(strstr(suffix,"sus")&&l.h<sus_min)sus_min=l.h;
@@ -51,7 +52,7 @@ int main(){
     for(int i=0;i<24;++i)for(int j=i+1;j<24;++j){int dx=CIRCLE_X[i]-CIRCLE_X[j],dy=CIRCLE_Y[i]-CIRCLE_Y[j];assert(dx*dx+dy*dy>=51*51);}
     // Native dot rows are not rendered by this host mock. Approximate four for preview only.
     for(int d=0;d<4;++d)for(int y=175;y<=179;++y)for(int x=0;x<480;++x){int dx=2*x-(2*264+(2*d-3)*9),dy=2*(y-177);if(dx*dx+dy*dy<=16)screen[y][x]=OP1F_COLOUR(131,201,242);}
-    FILE* f=fopen("circle124-preview.ppm","wb");fprintf(f,"P6\n480 224\n255\n");
+    FILE* f=fopen("circle126-preview.ppm","wb");fprintf(f,"P6\n480 224\n255\n");
     for(auto& row:screen)for(auto p:row){unsigned char rgb[3]={(unsigned char)(((p>>11)&31)*255/31),(unsigned char)(((p>>5)&63)*255/63),(unsigned char)((p&31)*255/31)};fwrite(rgb,1,3,f);}
     fclose(f);
     puts("24 non-overlapping tiles, board, dot-free tile cache and glyph bounds passed");

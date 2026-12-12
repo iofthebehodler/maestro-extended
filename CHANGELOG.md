@@ -1,5 +1,12 @@
 # Changelog
 
+## v126 — last-played chord tracking and optical refinement (v125–v126)
+
+- v125: in CHORDS, retain the most recently played chord and its note count across key releases, including right-hand suggestions. One white outline follows that chord across both halves, independently of the harmonic reference; assignment pulses temporarily take precedence. Melody and editing cues retain their existing behavior.
+- v126: reduce plain dominant seventh tile labels from a 19-pixel to a 17-pixel maximum; other chord and melody labels remain unchanged.
+- No changes to the private chord library, harmony selection, note generation or saved progression format.
+- Standalone synthetic host tests cover all 1,008 chord-label combinations and last-played state transitions.
+
 ## v124 — chord notation and tile legibility (v122–v124)
 
 - v122: adopted conventional case-sensitive chord notation (`m`, `M7`, `mM7`, `°`, `ø`, `add9`, `sus`, `sus2`), removed tile note-count dots and retained the central count. Added adaptive single- and two-line suspended labels and a matching central bitmap readout.

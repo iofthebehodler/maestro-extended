@@ -86,7 +86,9 @@ static CircleLayout circle_layout(const char* root,const char* suffix,bool chord
     // Optical normalization: short chord names should not dominate the grid.
     // Keep the existing fit limits for longer names and melody/root tiles.
     int length=0; while(best.top[length]) ++length;
-    const int maximum=chord && length>3 ? 22 : 19;
+    // Plain dominant sevenths only: a modest optical reduction.
+    const bool plain_seventh=chord && suffix[0]=='7' && suffix[1]==0;
+    const int maximum=plain_seventh ? 17 : (chord && length>3 ? 22 : 19);
     for(int h=maximum;h>=CIRCLE_FONT_MIN;--h) {
         int w=circle_width(best.top,h), base=chord?(CIRCLE_SIDE+h)/2:35;
         if(circle_box_fits((CIRCLE_SIDE-w)/2,w,base,h)) { best.h=h; best.baseline=base; break; }
