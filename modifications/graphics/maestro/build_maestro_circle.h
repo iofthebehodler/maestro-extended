@@ -95,7 +95,10 @@ static CircleLayout circle_layout(const char* root,const char* suffix,bool chord
     }
     // Suspended and added-ninth names can stack at a musical suffix boundary.
     // Keep a legible single line by default.
-    if(chord && best.h<14) {
+    bool force_stack=false;
+    for(int k=0; suffix[k]; ++k)
+        if(suffix[k]=='s' && suffix[k+1]=='u' && suffix[k+2]=='s' && suffix[k+3]=='2') force_stack=chord;
+    if(chord && (best.h<14 || force_stack)) {
         int cut=0;
         while(best.top[cut] && !(best.top[cut]=='s' && best.top[cut+1]=='u' && best.top[cut+2]=='s')) ++cut;
         // If there is no suspended suffix, split just before add9, retaining
@@ -115,7 +118,7 @@ static CircleLayout circle_layout(const char* root,const char* suffix,bool chord
                 CircleLayout candidate={};
                 for(int i=0;i<split;++i) candidate.top[i]=full[i];
                 for(int i=split;full[i];++i) candidate.bottom[i-split]=full[i];
-                for(int h=19;h>best.h && h>=CIRCLE_FONT_MIN;--h) {
+                for(int h=19;h> (force_stack ? 0 : best.h) && h>=CIRCLE_FONT_MIN;--h) {
                     int a=circle_width(candidate.top,h),b=circle_width(candidate.bottom,h);
                     int b1=CIRCLE_SIDE/2-1,b2=b1+h+2;
                     if(circle_box_fits((CIRCLE_SIDE-a)/2,a,b1,h) && circle_box_fits((CIRCLE_SIDE-b)/2,b,b2,h)) {

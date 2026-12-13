@@ -1,5 +1,15 @@
 # Changelog
 
+## v130 — development update (v127–v130)
+
+- Main header: omit MAJ for major keys; retain the minor suffix and octave offsets. Hide the Melody method outside MELODY unless PUSH is pending.
+- Grey mode value is CHORD / MELODY, in grey, before the red playback value CHORDS / BASS / B+CH / ARP. Red playback is always visible; existing playback IDs and turn order are unchanged. Widths are reserved using native text metrics.
+- Grey click switches modes, with pending PUSH confirmation taking priority. Quick Red click retriggers held chords. Red-held settings and Shift + Red mute remain unchanged.
+- Always stack sus2 tile labels at the suffix boundary; retain other typography, colors and the last-played ring.
+- MINE deletion: Red arms DELETE ?, then a second press after the prompt appears confirms within three seconds. Protect factory entries, invalid files and the active progression. Movement, filter changes, closing the browser and disk mode cancel the request. File removal is performed from the frame callback, not the input thread.
+- Retain 64 saved slots, existing preset order, hold-Ochre save, harmony and saved-state formats.
+- Host checks: 1,008 chord-label combinations, last-played state, deletion confirmation, mocked file/input integration, host syntax checks and 40 main-header combinations. Native v130 pack compilation and hardware validation are not yet confirmed. The downloadable release remains v126.
+
 ## v126 — last-played chord tracking and optical refinement (v125–v126)
 
 - v125: in CHORDS, retain the most recently played chord and its note count across key releases, including right-hand suggestions. One white outline follows that chord across both halves, independently of the harmonic reference; assignment pulses temporarily take precedence. Melody and editing cues retain their existing behavior.

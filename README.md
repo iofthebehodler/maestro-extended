@@ -4,13 +4,15 @@ An expanded edition of Maestro, the chord and melody sequencer for the Teenage E
 
 Play complete chords with single keys, explore harmonic suggestions, build custom progressions and improvise melodies. Maestro Extended retains the original chord-set library and adds a redesigned interface, deeper chord editing and more performance options.
 
-**Release: v126** · OP-1 Field OS 1.7.3 · No compilation required
+**Downloadable release: v126** · OP-1 Field OS 1.7.3 · No compilation required
+
+**Development update: v130** — revised main-menu labels and controls, consistent two-line sus2 notation, and confirmed MINE deletion. The selected source modifications and manual describe v130; the downloadable pack remains v126 until the new native build is supplied and verified.
 
 | MELODY — main menu | CHORDS — main menu |
 | --- | --- |
 | ![Melody mode, v126](screenshots/melody.png) | ![Chords mode, v126](screenshots/chords.png) |
 
-*Screenshots above are from v121; v126 uses the revised chord labels and dot-free tiles described below.*
+*Screenshots above are from v121, not v130. The current downloadable v126 pack uses the revised chord labels and dot-free tiles; v130 further revises the header and controls.*
 
 ## Features
 
@@ -21,6 +23,7 @@ Play complete chords with single keys, explore harmonic suggestions, build custo
 - Chromatic root editing, confirmed chord assignment, individual slot clearing and octave offsets.
 - Chord, bass, arpeggio and combined bass + chord playback; strum, FEEL (humanize), hold and left-hand mute controls; nine bass and arpeggio rates from half notes to thirty-second-note triplets.
 - Original preset browser and up to 64 saved user progressions.
+- In development v130: Grey click switches CHORD / MELODY (pending PUSH takes priority), quick Red click retriggers, and the red playback value always shows CHORDS / BASS / B+CH / ARP. Confirmed deletion of inactive MINE progressions is available in the browser.
 
 ## Download and installation
 
@@ -40,7 +43,7 @@ If startup fails, hold the Help (speech bubble) key while powering on to start w
 
 ## Documentation
 
-- [User manual](MANUAL.md) — controls, chord editing, performance modes and saving.
+- [User manual](MANUAL.md) — v130 development controls, chord editing, performance modes and saving. For the currently downloadable pack, see the [v126 manual](https://github.com/iofthebehodler/maestro-extended/blob/98284171bf7be41dba53bb8effbce4015b43dd43/MANUAL.md).
 - [Changelog](CHANGELOG.md) — changes from the original v10 baseline.
 - [Modification source](modifications/README.md) — selected implementation excerpts and graphics components. These are not a complete buildable source tree for Maestro.
 

@@ -31,6 +31,7 @@ int main(){
         char expected[32];snprintf(expected,sizeof expected,"%s%s",root,suffix);assert(!strcmp(joined,expected));
         if(strlen(expected)<=3) assert(l.h<=19);
         if(!strcmp(suffix,"7")) assert(l.h==17 && !l.bottom[0]);
+        if(strstr(suffix,"sus2")) assert(!strcmp(l.bottom,"sus2"));
         if(l.bottom[0]){++stacked;assert(strstr(suffix,"sus") || strstr(suffix,"add9"));w=circle_width(l.bottom,l.h);assert(circle_box_fits((51-w)/2,w,l.bottom_baseline,l.h));assert(l.bottom_baseline-l.h>=l.baseline);}
         if(l.h<min)min=l.h;
         if(strstr(suffix,"sus")&&l.h<sus_min)sus_min=l.h;

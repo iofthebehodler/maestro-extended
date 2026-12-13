@@ -2,7 +2,7 @@
 
 This directory is a conservative source supplement for the modified Maestro pack for open-field on the OP-1 Field. It is **not** the complete Maestro source tree and cannot build the pack on its own. The intended installation artifact is the separately distributed compiled `maestro.pack`, subject to confirmed redistribution permission.
 
-The historical integration excerpts document the v116 baseline; [v121 additions](v121-changes.md) document menu, control and rate changes. [v124 additions](v124-changes.md) document the notation and layout changes. [v126 additions](v126-changes.md) document the last-played state and dominant seventh sizing. The standalone graphics renderer and tests in `graphics/` are updated to v126. They are not a complete or independently buildable source tree.
+The historical integration excerpts document the v116 baseline; [v121 additions](v121-changes.md) document menu, control and rate changes. [v124 additions](v124-changes.md) document the notation and layout changes. [v126 additions](v126-changes.md) document the last-played state and dominant seventh sizing. [v130 additions](v130-changes.md) document the latest header, controls and browser changes. The standalone graphics renderer and tests in `graphics/` include the v127 sus2 refinement; the rest of the v130 changes are described in selected excerpts. They are not a complete or independently buildable source tree.
 
 ## Contents
 

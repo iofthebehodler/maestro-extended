@@ -1,6 +1,8 @@
 # Maestro Extended — User manual
 
-Version 126 · OP-1 Field / open-field
+Version 130 (development) · OP-1 Field / open-field
+
+**Release status:** The downloadable pack remains v126. These instructions describe the v130 source, which has passed host regression checks but awaits native compilation and device verification. [Read the v126 manual for the current download.](https://github.com/iofthebehodler/maestro-extended/blob/98284171bf7be41dba53bb8effbce4015b43dd43/MANUAL.md)
 
 ## 1. Getting started
 
@@ -8,7 +10,7 @@ Install `maestro.pack` as described in the [README](README.md). Select a synth s
 
 The 24 physical keys are divided into two groups of 12. The left group holds a progression of chords; the right group changes function between CHORDS and MELODY. Each circular tile corresponds to a key.
 
-The header normally displays the musical key, preset name and number, black-key method, playback mode (when BASS, B+CH or ARP), and CHORDS or MELODY. Ordinary chord playback has no extra red playback label. The header values share a fixed font size; the red values are plain text. HOLD is shown in the Shift menu only.
+The main header displays the musical key (C for major, C min for minor, with octave offsets as applicable), preset name and number, black-key method in MELODY only, grey CHORD / MELODY, then red CHORDS / BASS / B+CH / ARP. The red playback value is always visible, including ordinary chord playback. PUSH temporarily replaces the method label when confirming an assignment. The header values retain their fixed font size and baseline. HOLD is shown in the Shift menu only.
 
 ## 2. Main controls
 
@@ -16,14 +18,14 @@ The header normally displays the musical key, preset name and number, black-key 
 | --- | --- | --- |
 | Blue | Musical key (24 major/minor choices) | Restore selected chord, restore the most recently cleared slot, or cancel a pending assignment |
 | Ochre | Preset or saved progression | Open preset browser; hold to save a new progression |
-| Grey | Black-key Melody method | Retrigger held chords, or confirm a pending assignment |
-| Red | CHORD → BASS → BASS + CHORD → ARP | Switch CHORDS / MELODY |
+| Grey | Black-key Melody method | Switch CHORD / MELODY, or confirm a pending PUSH assignment first |
+| Red | CHORDS → BASS → B+CH → ARP | Retrigger held chords (quick press) |
 
 Changing the musical key transposes the chords relative to the new tonic. FEEL (humanize) introduces variation in timing and velocity during chord playback; hold Red and turn Grey to adjust it.
 
 ## 3. CHORDS and MELODY
 
-### CHORDS
+### CHORD (chord suggestions)
 
 Play a left-hand key to sound its chord and make it the harmonic reference. The right side offers twelve related chord suggestions; play them to audition them. White-key suggestions favor the selected key, while black-key suggestions explore outside it. The suggestion library is inherited from the original Maestro; this edition also incorporates a voice-leading preference when ranking suggestions.
 
@@ -31,9 +33,9 @@ Play a left-hand key to sound its chord and make it the harmonic reference. The 
 
 ![Melody mode](screenshots/melody.png)
 
-Press Red to change the right-hand side into a melodic keyboard. Play a left chord to change the reference harmony. The right-hand white keys ascend through its chord tones; black keys supply additional notes. Each group ascends independently, so the complete right-hand keyboard is not necessarily one continuous ascending scale.
+Press Grey to change the right-hand side into a melodic keyboard (unless confirming a pending assignment). Play a left chord to change the reference harmony. The right-hand white keys ascend through its chord tones; black keys supply additional notes. Each group ascends independently, so the complete right-hand keyboard is not necessarily one continuous ascending scale.
 
-Turn Grey on the main menu to choose the black-key allocation method. This setting is accessible in both CHORDS and MELODY; it affects the right-hand black keys in MELODY.
+Turn Grey on the main menu to choose the black-key allocation method. This setting remains accessible in both modes; its label is shown only in MELODY, except for the PUSH prompt.
 
 | Method | Behavior |
 | --- | --- |
@@ -58,7 +60,7 @@ Chord tiles use a restrained palette based on chord quality and extension. The a
 | Teal | Suspended |
 | Dark grey | Empty slot |
 
-In MELODY, bright grey marks the first note of the current chord voicing and its octave equivalents; grey marks other chord tones, green marks other notes in the key, and blue marks chromatic notes outside it. Colors describe pitch classes, not octave position. In CHORDS, the central readout remembers the last accepted playable chord from either side, even after key release. A single white outline follows that chord; playing suggestions does not change the left-hand harmonic reference. During assignment confirmation the destination pulse temporarily replaces the outline. If a tile no longer matches the remembered chord after an edit or key change, the readout remains but the outline is suppressed. Loading a new session clears the history. In Melody, the right-hand outlines follow physically held keys as before. Muted left-hand tiles are dimmed. The individual chord tiles have no note-count dots. Dots beneath the central last-played chord indicate how many notes its voicing contains (not the number of notes currently generated by a bass or arp pattern). Tile labels use adaptive font sizing; short names have a reduced maximum size for consistency, with plain dominant seventh labels capped at 17 pixels rather than 19. Long suspended and added-ninth labels can wrap across two centered lines. The central label stays on one line. Screenshots in this manual show the earlier v121 interface.
+In MELODY, bright grey marks the first note of the current chord voicing and its octave equivalents; grey marks other chord tones, green marks other notes in the key, and blue marks chromatic notes outside it. Colors describe pitch classes, not octave position. In CHORDS, the central readout remembers the last accepted playable chord from either side, even after key release. A single white outline follows that chord; playing suggestions does not change the left-hand harmonic reference. During assignment confirmation the destination pulse temporarily replaces the outline. If a tile no longer matches the remembered chord after an edit or key change, the readout remains but the outline is suppressed. Loading a new session clears the history. In Melody, the right-hand outlines follow physically held keys as before. Muted left-hand tiles are dimmed. The individual chord tiles have no note-count dots. Dots beneath the central last-played chord indicate how many notes its voicing contains (not the number of notes currently generated by a bass or arp pattern). Tile labels use adaptive font sizing; short names have a reduced maximum size for consistency, with plain dominant seventh labels capped at 17 pixels rather than 19. All sus2 tile labels use two centered lines; other long suspended and added-ninth labels can wrap when needed. The central label stays on one line. Screenshots in this manual show the earlier v121 interface.
 
 ### Chord abbreviations
 
@@ -112,7 +114,7 @@ R, I1 and I2 mean root position, first inversion and second inversion. Open and 
 
 ### Assign a suggestion to the left side
 
-1. Enter CHORDS mode.
+1. Enter CHORD mode.
 2. Hold the desired right-hand chord key and tap the left-hand destination key. The destination is not played or overwritten yet.
 3. The destination outline pulses and `PUSH` appears in the header.
 4. Press Grey within four seconds to commit the assignment. The slot flashes to confirm.
@@ -137,13 +139,15 @@ If several left keys are held, the most recently struck one is edited. Shared oc
 
 ## 6. Performance and playback
 
-Turn Red to choose the playback mode. A quick Red press switches CHORDS/MELODY independently of playback mode. Hold Red to display and adjust the current playback settings; hold Shift and Red together for the secondary layer.
+Turn Red to choose the playback mode. A quick Grey press switches CHORD / MELODY independently of playback mode, unless a pending assignment takes priority. A quick Red press retriggers held non-melody notes. Hold Red to display and adjust the current playback settings; hold Shift and Red together for the secondary layer.
 
 | Gesture | Function |
 | --- | --- |
 | Shift + Red turn | FREE (left) or HOLD (right) |
 | Shift + Red press | Mute/unmute left-hand chords; they still steer the right side |
-| Grey press | Retrigger held non-melody notes, unless confirming an assignment |
+| Grey press | Switch CHORD / MELODY; confirm PUSH first when pending |
+| Shift + Grey press or Red-held Grey press | Retrigger held non-melody notes |
+| Quick Red press | Retrigger held non-melody notes |
 
 HOLD sustains the last left chord until the next one is played. Mute can be used after recording chords to tape to play a melody over the recording.
 
@@ -185,14 +189,14 @@ Patterns: UP, DOWN, UP-DOWN, CONVERGE, DIVERGE, THUMB, PINKY, UP IN 3RDS, RANDOM
 
 ## 7. Presets and saved progressions
 
-The original set browser remains available. Press Ochre briefly to open it. Turn Blue to navigate the filters and press Blue to toggle a filter; turn Ochre to navigate matching sets and press it to load. Grey or Red closes the browser. MINE and family filters are inclusive; mood filters narrow the results. With no filters enabled, everything is listed.
+The original set browser remains available. Press Ochre briefly to open it. Turn Blue to navigate the filters and press Blue to toggle a filter; turn Ochre to navigate matching sets and press it to load. Grey closes the browser. Red arms or confirms deletion of the highlighted saved MINE progression; it does not close the browser. MINE and family filters are inclusive; mood filters narrow the results. With no filters enabled, everything is listed.
 
 To save a progression, hold Ochre for approximately 0.8 seconds. The first available slot is used; there are 64 slots. `SAVED!` indicates success and `NOT SAVED` indicates failure. The saved file includes the twelve chords, their per-slot octave offsets, musical key, FEEL (humanize), Hold and playback mode. Shared octave, Melody method and detailed playback settings belong to the current state, not to each saved progression.
 
-The `maestro` folder contains numbered JSON progression files. Back them up in disk mode, and delete an unwanted file to free a slot. Current settings are stored separately by the pack in `maestro-state`. Older progression files without octave offsets load with zero offsets. Back up both folders where accessible before switching versions; compatibility when downgrading to original Maestro is not guaranteed. **Rate compatibility:** v118 renumbered the saved bass and arp rate IDs from 0–3 to 0–8 in slow-to-fast order without migration. Recheck any existing saved bass/arp rate settings after upgrading from v117 or earlier.
+The `maestro` folder contains numbered JSON progression files. Back them up in disk mode. To free a slot on the instrument, highlight an inactive MINE progression in the browser and press Red to arm the blinking DELETE ? prompt. Press Red again within three seconds, after the prompt appears, to confirm. Moving either cursor, changing a filter, closing the browser or entering disk mode cancels the request. Factory entries and the currently loaded progression cannot be deleted here; load a different set first. You can also delete a saved file in disk mode. Current settings are stored separately by the pack in `maestro-state`. Older progression files without octave offsets load with zero offsets. Back up both folders where accessible before switching versions; compatibility when downgrading to original Maestro is not guaranteed. **Rate compatibility:** v118 renumbered the saved bass and arp rate IDs from 0–3 to 0–8 in slow-to-fast order without migration. Recheck any existing saved bass/arp rate settings after upgrading from v117 or earlier.
 
 ## 8. Removing the pack and troubleshooting
 
 See the [README](README.md) for installation, replacement and recovery. Remove the compiled file from the `packs` directory and restart to remove the sequencer. Saved progressions are separate from the pack itself. If the loader reports a pack left out, check that there is only one installed pack with the internal name `maestro` and that your open-field/base version is compatible. If the unit will not start normally, hold Help while powering on to bypass all packs for that boot.
 
-This manual describes the v126 source implementation. The standalone host renderer and last-played state tests passed; full hardware regression testing has not been independently established. Full device-level regression testing and the exact minimum compatible open-field release have not been independently established.
+This manual describes v130 development source. Host renderer, last-played, deletion confirmation, mocked browser/input integration and header layout checks passed during development. Native compilation and physical-device verification of v130 remain outstanding. The minimum compatible open-field/base release for v130, including its op1f_remove service, has not been independently established.
