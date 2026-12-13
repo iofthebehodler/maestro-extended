@@ -46,4 +46,4 @@ See [the confirmation helper](controls/build_maestro_delete.h). It references th
 
 ## Verification
 
-The updated circle renderer checks all 1,008 synthetic chord-label combinations including forced sus2 stacking. Development checks also covered 40 header combinations with mock native text metrics, original last-played tracking, identity/expiry/rollover of deletion confirmation, and mocked input and file operations. These host tests are not native firmware qualification. The compiled v126 pack remains the current downloadable release pending the v130 native build and device check.
+The updated circle renderer checks all 1,008 synthetic chord-label combinations including forced sus2 stacking. Development checks also covered 40 header combinations with mock native text metrics, original last-played tracking, identity/expiry/rollover of deletion confirmation, and mocked input and file operations. These host tests are not native firmware qualification. The compiled v130 pack has been supplied for distribution. Comprehensive physical-device verification remains outstanding.

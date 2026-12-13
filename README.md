@@ -4,15 +4,15 @@ An expanded edition of Maestro, the chord and melody sequencer for the Teenage E
 
 Play complete chords with single keys, explore harmonic suggestions, build custom progressions and improvise melodies. Maestro Extended retains the original chord-set library and adds a redesigned interface, deeper chord editing and more performance options.
 
-**Downloadable release: v126** · OP-1 Field OS 1.7.3 · No compilation required
+**Release: v130** · OP-1 Field OS 1.7.3 · No compilation required
 
-**Development update: v130** — revised main-menu labels and controls, consistent two-line sus2 notation, and confirmed MINE deletion. The selected source modifications and manual describe v130; the downloadable pack remains v126 until the new native build is supplied and verified.
+**v130** adds revised main-menu labels and controls, consistent two-line sus2 notation, and confirmed MINE deletion. [Download maestro.pack](https://github.com/iofthebehodler/maestro-extended/releases/download/v130/maestro.pack). The repository root also contains the compiled pack.
 
-| MELODY — main menu | CHORDS — main menu |
+| CHORD — main menu (ARP playback) | Shift — chord editing |
 | --- | --- |
-| ![Melody mode, v126](screenshots/melody.png) | ![Chords mode, v126](screenshots/chords.png) |
+| ![CHORD mode with ARP, v130](screenshots/chords.webp) | ![Shift chord editing and root selection, v130](screenshots/chord-edit.webp) |
 
-*Screenshots above are from v121, not v130. The current downloadable v126 pack uses the revised chord labels and dot-free tiles; v130 further revises the header and controls.*
+*Screenshots supplied for v130.*
 
 ## Features
 
@@ -23,7 +23,7 @@ Play complete chords with single keys, explore harmonic suggestions, build custo
 - Chromatic root editing, confirmed chord assignment, individual slot clearing and octave offsets.
 - Chord, bass, arpeggio and combined bass + chord playback; strum, FEEL (humanize), hold and left-hand mute controls; nine bass and arpeggio rates from half notes to thirty-second-note triplets.
 - Original preset browser and up to 64 saved user progressions.
-- In development v130: Grey click switches CHORD / MELODY (pending PUSH takes priority), quick Red click retriggers, and the red playback value always shows CHORDS / BASS / B+CH / ARP. Confirmed deletion of inactive MINE progressions is available in the browser.
+- In v130: Grey click switches CHORD / MELODY (pending PUSH takes priority), quick Red click retriggers, and the red playback value always shows CHORDS / BASS / B+CH / ARP. Confirmed deletion of inactive MINE progressions is available in the browser.
 
 ## Download and installation
 
@@ -37,13 +37,13 @@ Download `maestro.pack` from the [Releases](https://github.com/iofthebehodler/ma
 
 Alternatively, the open-field installation page can accept local pack files via its pack controls.
 
-**This is a replacement, not a separate sequencer:** v126 uses the same internal `maestro` identifier as the original. Do not install both simultaneously, even under different filenames. The original v10 documentation specifies open-field 0.14 or later; the minimum compatible release for v126 has not been independently established. Use a compatible, up-to-date open-field/base installation and consult the release notes for tested versions.
+**This is a replacement, not a separate sequencer:** v130 uses the same internal `maestro` identifier as the original. Do not install both simultaneously, even under different filenames. The original v10 documentation specifies open-field 0.14 or later; the minimum compatible release for v130 has not been independently established. Use a compatible, up-to-date open-field/base installation and consult the release notes for tested versions.
 
 If startup fails, hold the Help (speech bubble) key while powering on to start without packs. You can then remove or replace the file in disk mode. Back up your progressions before changing versions; newer chord and voicing options may not be understood by the original pack. v118 introduced new rate IDs, so recheck saved bass and arpeggiator rates when upgrading from v117 or earlier.
 
 ## Documentation
 
-- [User manual](MANUAL.md) — v130 development controls, chord editing, performance modes and saving. For the currently downloadable pack, see the [v126 manual](https://github.com/iofthebehodler/maestro-extended/blob/98284171bf7be41dba53bb8effbce4015b43dd43/MANUAL.md).
+- [User manual](MANUAL.md) — v130 controls, chord editing, performance modes and saving.
 - [Changelog](CHANGELOG.md) — changes from the original v10 baseline.
 - [Modification source](modifications/README.md) — selected implementation excerpts and graphics components. These are not a complete buildable source tree for Maestro.
 
