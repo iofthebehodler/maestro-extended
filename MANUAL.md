@@ -1,8 +1,8 @@
 # Maestro Extended — User manual
 
-Version 137 · OP-1 Field / open-field
+Version 139 · OP-1 Field / open-field
 
-**Release status:** The v137 compiled pack is supplied by the project maintainer. Host regression checks passed; full hardware regression has not been independently established.
+**Release status:** The v139 compiled pack is supplied by the project maintainer. Host regression checks passed; full hardware regression has not been independently established.
 
 ## 1. Getting started
 
@@ -17,11 +17,11 @@ The main header displays the musical key (C for major, C MIN for minor, with oct
 | Encoder | Turn | Press |
 | --- | --- | --- |
 | Blue | Musical key (24 major/minor choices) | Restore selected chord, restore the most recently cleared slot, or cancel a pending assignment |
-| Ochre | Preset or saved progression | Open preset browser; hold to save a new progression |
+| Ochre | Preset or saved progression | Single-click: browser; double-click: arm SAVE ?; click again to confirm |
 | Grey | Black-key Melody method | Switch CHORD / MELODY, or confirm a pending PUSH assignment first |
-| Red | CHORDS → BASS → B+CH → ARP | Retrigger held chords (quick press) |
+| Red | CHORDS → BASS → B+CH → ARP | Single-click: playback settings; double-click: mute left chords |
 
-Changing the musical key transposes the chords relative to the new tonic. FEEL (humanize) introduces variation in timing and velocity during chord playback; hold Red and turn Grey to adjust it.
+Changing the musical key transposes the chords relative to the new tonic. FEEL (humanize) introduces variation in timing and velocity during chord playback; open playback settings with a Red click and turn Grey to adjust it.
 
 ## 3. CHORDS and MELODY
 
@@ -44,7 +44,7 @@ Turn Grey on the main menu to choose the black-key allocation method. This setti
 | APPR (Approach) | Non-chord notes close to chord tones, favoring semitone approaches |
 | HYBRID | A combination of extension, approach and blues choices |
 
-The Melody method is retained in the current state. FEEL is now on Red-held Grey; swing and span are on the Shift + Red-held layer, as described in section 6.
+The Melody method is retained in the current state. FEEL is on Grey in playback settings; swing and span are on the Shift layer of playback settings, as described in section 6.
 
 ## 4. Reading the display
 
@@ -140,33 +140,32 @@ If several left keys are held, the most recently struck one is edited. Shared oc
 
 ## 6. Performance and playback
 
-Turn Red to choose the playback mode. A quick Grey press switches CHORD / MELODY independently of playback mode, unless a pending assignment takes priority. A quick Red press retriggers held non-melody notes. Hold Red to display and adjust the current playback settings; hold Shift and Red together for the secondary layer.
+Turn Red on the main menu to choose the playback mode. Click Red once to toggle playback settings; double-click Red to mute or unmute left chords without changing menus. Hold Shift on the main menu for chord editing, or hold Shift in playback settings for additional playback parameters. Release Shift to return to the underlying menu. Manual encoder retrigger gestures have been removed; automatic chord updates remain.
 
 | Gesture | Function |
 | --- | --- |
-| Shift + Red turn | FREE (left) or HOLD (right) |
-| Shift + Red press | Mute/unmute left-hand chords; they still steer the right side |
-| Grey press | Switch CHORD / MELODY; confirm PUSH first when pending |
-| Shift + Grey press or Red-held Grey press | Retrigger held non-melody notes |
-| Quick Red press | Retrigger held non-melody notes |
+| Red single-click | Toggle playback settings |
+| Red double-click | Mute/unmute left-hand chords |
+| Shift held on main menu + Red turn | FREE / HOLD |
+| Grey press on main menu | Switch CHORD / MELODY; confirm PUSH first when pending |
 
 HOLD sustains the last left chord until the next one is played. Mute can be used after recording chords to tape to play a melody over the recording.
 
 ### CHORD
 
-| Red held | Parameter |
+| Playback settings | Parameter |
 | --- | --- |
 | Blue | Strum: 0–250 ms, in 5 ms steps |
 | Ochre | Low-high, high-low, alternate, outside-in, inside-out, random |
 | Grey | FEEL (humanize): 0–100 |
 
-FEEL remains available on Grey when Shift and Red are held together in ordinary chord playback.
+FEEL remains available on Grey when Shift is held in playback settings in ordinary chord playback.
 
 ### BASS and BASS + CHORD (B+CH)
 
 BASS substitutes a bass part for the chord. B+CH plays the chord and a bass part together. They share bass settings; HOLD is the default bass pattern (one sustained note). Rhythmic patterns follow the instrument's tempo.
 
-| Encoder | Red held | Shift + Red held |
+| Encoder | Playback settings | Playback settings + Shift |
 | --- | --- | --- |
 | Blue | Pattern | Bass octave −2 to +5 |
 | Ochre | Rate | Source note: chord's lowest, root, 3rd, 5th, 7th |
@@ -179,20 +178,20 @@ Patterns: HOLD, PULSE, ROOT-FIFTH, OCTAVE, WALK, 1-5-8-5, ARPEGGIO, TRESILLO, OF
 
 The arpeggiator follows the newest held chord and the instrument's tempo.
 
-| Encoder | Red held | Shift + Red held |
+| Encoder | Playback settings | Playback settings + Shift |
 | --- | --- | --- |
 | Blue | Pattern | Note set: CHORD, +9, POWER, SHELL, PENTA |
 | Ochre | Rate | Octave −2 to +2 |
 | Grey | FEEL 0–100 | CHORDS: span 1–3 octaves; MELODY: swing 0–100 |
 | Red | Gate 5–100% | CARRY or RESTART on chord change |
 
-Patterns: UP, DOWN, UP-DOWN, CONVERGE, DIVERGE, THUMB, PINKY, UP IN 3RDS, RANDOM, SHUFFLE, WALK. Rates are the same as in BASS. To change arpeggiator span, select CHORDS before holding Shift + Red; to change swing, select MELODY first. Gate determines the fraction of each step occupied by the note. CARRY preserves arpeggio continuity across chord changes; RESTART starts the pattern again.
+Patterns: UP, DOWN, UP-DOWN, CONVERGE, DIVERGE, THUMB, PINKY, UP IN 3RDS, RANDOM, SHUFFLE, WALK. Rates are the same as in BASS. To change arpeggiator span, select CHORDS before holding Shift in playback settings; to change swing, select MELODY first. Gate determines the fraction of each step occupied by the note. CARRY preserves arpeggio continuity across chord changes; RESTART starts the pattern again.
 
 ## 7. Presets and saved progressions
 
 The original set browser remains available. Press Ochre briefly to open it. Turn Blue to navigate the filters and press Blue to toggle a filter; turn Ochre to navigate matching sets and press it to load. Grey closes the browser. Red arms or confirms deletion of the highlighted saved MINE progression; it does not close the browser. MINE and family filters are inclusive; mood filters narrow the results. With no filters enabled, everything is listed.
 
-To save a progression, hold Ochre for approximately 0.8 seconds. The first available slot is used; there are 64 slots. `SAVED!` indicates success and `NOT SAVED` indicates failure. The saved file includes the twelve chords, their per-slot octave offsets, musical key, FEEL (humanize), Hold and playback mode. Shared octave, Melody method and detailed playback settings belong to the current state, not to each saved progression.
+To save a progression, double-click Ochre on the main menu to arm blinking SAVE ?, then click again within three seconds to confirm. Single and double clicks are distinguished by a 250 ms window. The first available slot is used; there are 64 slots. `SAVED!` indicates success and `NOT SAVED` indicates failure. The saved file includes the twelve chords, their per-slot octave offsets, musical key, FEEL (humanize), Hold and playback mode. Shared octave, Melody method and detailed playback settings belong to the current state, not to each saved progression.
 
 The `maestro` folder contains numbered JSON progression files. Back them up in disk mode. To free a slot on the instrument, highlight a MINE progression in the browser and press Red to arm the blinking DELETE ? prompt. Press Red again within three seconds, after the prompt appears, to confirm. Moving either cursor, changing a filter, closing the browser or entering disk mode cancels the request. Factory entries cannot be deleted. The currently loaded MINE progression can be deleted; the next available set is loaded. You can also delete a saved file in disk mode. Current settings are stored separately by the pack in `maestro-state`. Older progression files without octave offsets load with zero offsets. Back up both folders where accessible before switching versions; compatibility when downgrading to original Maestro is not guaranteed. **Rate compatibility:** v118 renumbered the saved bass and arp rate IDs from 0–3 to 0–8 in slow-to-fast order without migration. Recheck any existing saved bass/arp rate settings after upgrading from v117 or earlier.
 
@@ -200,4 +199,4 @@ The `maestro` folder contains numbered JSON progression files. Back them up in d
 
 See the [README](README.md) for installation, replacement and recovery. Remove the compiled file from the `packs` directory and restart to remove the sequencer. Saved progressions are separate from the pack itself. If the loader reports a pack left out, check that there is only one installed pack with the internal name `maestro` and that your open-field/base version is compatible. If the unit will not start normally, hold Help while powering on to bypass all packs for that boot.
 
-This manual describes v137. Host renderer, last-played, deletion confirmation, mocked browser/input integration and header layout checks passed during development. A compiled v137 pack has been supplied; comprehensive physical-device verification has not been independently established. The minimum compatible open-field/base release for v137, including its op1f_remove service, has not been independently established.
+This manual describes v139. Host renderer, last-played, deletion confirmation, mocked browser/input integration and header layout checks passed during development. A compiled v139 pack has been supplied; comprehensive physical-device verification has not been independently established. The minimum compatible open-field/base release for v139, including its op1f_remove service, has not been independently established.

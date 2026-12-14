@@ -1,5 +1,14 @@
 # Changelog
 
+## v139 — gesture synchronization and secondary menu alignment (v138–v139)
+
+- Red single-click toggles playback settings; double-click toggles harmonic mute.
+- Ochre single-click opens the browser; double-click arms SAVE ?, followed by a confirmation click within three seconds.
+- Shift displays chord editing on the main menu or additional parameters in playback settings.
+- Remove manual encoder retrigger and superseded hold gestures; preserve automatic chord updates and octave controls.
+- Align Ochre and Grey values on the secondary playback settings page with the other menus.
+- Maintainer-supplied compiled v139 pack; existing screenshots and source excerpts remain historical.
+
 ## v137 — voicing labels and MINE deletion (v131–v137)
 
 - Refine MINE deletion confirmation, remove redundant deletion status text and allow deletion of the loaded MINE progression.
