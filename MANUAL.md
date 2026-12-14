@@ -1,8 +1,8 @@
 # Maestro Extended — User manual
 
-Version 130 · OP-1 Field / open-field
+Version 137 · OP-1 Field / open-field
 
-**Release status:** The v130 compiled pack is supplied by the project maintainer. Host regression checks passed; full hardware regression has not been independently established.
+**Release status:** The v137 compiled pack is supplied by the project maintainer. Host regression checks passed; full hardware regression has not been independently established.
 
 ## 1. Getting started
 
@@ -105,13 +105,13 @@ There are 19 available register/voicing states, in this order:
 
 | Family | Choices |
 | --- | --- |
-| Conventional | -1 ROOT, -1 INV1, -1 INV2, 0 ROOT, 0 INV1, 0 INV2, +1 ROOT |
-| OPEN | R, I1, I2 |
-| D2 (drop-2) | R, I1, I2 |
-| D3 (drop-3) | R, I1, I2 |
-| SPR (spread) | R, I1, I2 |
+| Conventional | -1 ROOT, -1 INV 1, -1 INV 2, 0 ROOT, 0 INV 1, 0 INV 2, +1 ROOT |
+| OPEN | ROOT, INV 1, INV 2 |
+| DROP 2 | ROOT, INV 1, INV 2 |
+| DROP 3 | ROOT, INV 1, INV 2 |
+| SPREAD | ROOT, INV 1, INV 2 |
 
-R, I1 and I2 mean root position, first inversion and second inversion. Open and spread distribute the pitches across a wider register; drop-2 and drop-3 lower selected upper voices. Extended voicings can contain up to seven notes; the number of distinct notes depends on the chord quality and extension.
+ROOT, INV 1 and INV 2 mean root position, first inversion and second inversion. Open and spread distribute the pitches across a wider register; drop-2 and drop-3 lower selected upper voices. Extended voicings can contain up to seven notes; the number of distinct notes depends on the chord quality and extension.
 
 ### Assign a suggestion to the left side
 
@@ -194,10 +194,10 @@ The original set browser remains available. Press Ochre briefly to open it. Turn
 
 To save a progression, hold Ochre for approximately 0.8 seconds. The first available slot is used; there are 64 slots. `SAVED!` indicates success and `NOT SAVED` indicates failure. The saved file includes the twelve chords, their per-slot octave offsets, musical key, FEEL (humanize), Hold and playback mode. Shared octave, Melody method and detailed playback settings belong to the current state, not to each saved progression.
 
-The `maestro` folder contains numbered JSON progression files. Back them up in disk mode. To free a slot on the instrument, highlight an inactive MINE progression in the browser and press Red to arm the blinking DELETE ? prompt. Press Red again within three seconds, after the prompt appears, to confirm. Moving either cursor, changing a filter, closing the browser or entering disk mode cancels the request. Factory entries and the currently loaded progression cannot be deleted here; load a different set first. You can also delete a saved file in disk mode. Current settings are stored separately by the pack in `maestro-state`. Older progression files without octave offsets load with zero offsets. Back up both folders where accessible before switching versions; compatibility when downgrading to original Maestro is not guaranteed. **Rate compatibility:** v118 renumbered the saved bass and arp rate IDs from 0–3 to 0–8 in slow-to-fast order without migration. Recheck any existing saved bass/arp rate settings after upgrading from v117 or earlier.
+The `maestro` folder contains numbered JSON progression files. Back them up in disk mode. To free a slot on the instrument, highlight a MINE progression in the browser and press Red to arm the blinking DELETE ? prompt. Press Red again within three seconds, after the prompt appears, to confirm. Moving either cursor, changing a filter, closing the browser or entering disk mode cancels the request. Factory entries cannot be deleted. The currently loaded MINE progression can be deleted; the next available set is loaded. You can also delete a saved file in disk mode. Current settings are stored separately by the pack in `maestro-state`. Older progression files without octave offsets load with zero offsets. Back up both folders where accessible before switching versions; compatibility when downgrading to original Maestro is not guaranteed. **Rate compatibility:** v118 renumbered the saved bass and arp rate IDs from 0–3 to 0–8 in slow-to-fast order without migration. Recheck any existing saved bass/arp rate settings after upgrading from v117 or earlier.
 
 ## 8. Removing the pack and troubleshooting
 
 See the [README](README.md) for installation, replacement and recovery. Remove the compiled file from the `packs` directory and restart to remove the sequencer. Saved progressions are separate from the pack itself. If the loader reports a pack left out, check that there is only one installed pack with the internal name `maestro` and that your open-field/base version is compatible. If the unit will not start normally, hold Help while powering on to bypass all packs for that boot.
 
-This manual describes v130. Host renderer, last-played, deletion confirmation, mocked browser/input integration and header layout checks passed during development. A compiled v130 pack has been supplied; comprehensive physical-device verification has not been independently established. The minimum compatible open-field/base release for v130, including its op1f_remove service, has not been independently established.
+This manual describes v137. Host renderer, last-played, deletion confirmation, mocked browser/input integration and header layout checks passed during development. A compiled v137 pack has been supplied; comprehensive physical-device verification has not been independently established. The minimum compatible open-field/base release for v137, including its op1f_remove service, has not been independently established.

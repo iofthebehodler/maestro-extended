@@ -1,5 +1,12 @@
 # Changelog
 
+## v137 — voicing labels and MINE deletion (v131–v137)
+
+- Refine MINE deletion confirmation, remove redundant deletion status text and allow deletion of the loaded MINE progression.
+- Render all 19 Shift-menu voicing values as single strings with explicit spaces (for example, `0 ROOT`, `DROP 3 INV 1`, `SPREAD ROOT`).
+- Retain the existing voicing algorithms, saved IDs and main-menu layout. No WIDE category was added.
+- Compiled pack supplied by the maintainer; internal version 137 verified. Historical screenshots and selected modification-source excerpts remain unchanged.
+
 ## v130 — interface and control refinements (v127–v130)
 
 - Main header: omit MAJ for major keys; retain the minor suffix and octave offsets. Hide the Melody method outside MELODY unless PUSH is pending.
