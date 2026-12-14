@@ -4,6 +4,77 @@ Version 139 · OP-1 Field / open-field
 
 **Release status:** The v139 compiled pack is supplied by the project maintainer. Host regression checks passed; full hardware regression has not been independently established.
 
+## QUICK START GUIDE
+
+MAESTRO has four settings screens. Encoder turns adjust the values shown in the current screen. A single click of the Red encoder toggles between the main menu and playback settings; holding Shift reveals the corresponding secondary menu.
+
+### 1. MAIN MENU
+
+**Blue encoder**
+- Turn = musical key / scale selection.
+- Click = restore chord or cleared slot; cancel pending assignment.
+- Hold a left-hand chord key + click = clear that slot.
+
+**Ochre encoder**
+- Turn = chord set selection.
+- Single-click = enter chord set browser.
+- Double-click = save custom chord set; click once more within three seconds to confirm blinking SAVE ?.
+
+**Grey encoder**
+- Turn = melody black-key method selection.
+- Click = toggle MELODY / CHORD mode (confirm PUSH instead when a chord assignment is pending).
+
+**Red encoder**
+- Turn = CHORDS / BASS / BASS + CHORDS (B+CH) / ARP selection.
+- Single-click = toggle playback settings menu.
+- Double-click = mute / unmute left-hand chords.
+
+### 2. SHIFT MENU
+
+*Access by holding Shift while the main menu is displayed. Release Shift to return.*
+
+- **Blue encoder turn** = voicing selection.
+- **Ochre encoder turn** = chord quality selection (MAJ / MIN / DIM / AUG / SUS2 / SUS4).
+- **Grey encoder turn** = chord type / extension selection (TRIAD through 13TH).
+- **Red encoder turn** = chord FREE / HOLD.
+
+Shift + right-hand piano key selects the root of the selected chord chromatically. Shift + Ochre click restores the loaded progression.
+
+### 3. BASS / ARP SETTINGS MENU (PLAYBACK SETTINGS)
+
+*Access or exit with a single Red encoder click. Available settings depend on the selected playback mode.*
+
+| Encoder turn | CHORDS | BASS / B+CH | ARP |
+| --- | --- | --- | --- |
+| Blue | Strum | Bass pattern | Arp pattern |
+| Ochre | Strum order | Rate | Rate |
+| Grey | FEEL (humanize) | FEEL (humanize) | FEEL (humanize) |
+| Red | — | Note length | Gate length |
+
+Red single-click returns to the main menu; Red double-click toggles harmonic mute without changing menus.
+
+### 4. BASS / ARP SHIFT MENU (ADDITIONAL PLAYBACK SETTINGS)
+
+*Access by holding Shift while playback settings are displayed. Release Shift to return to playback settings.*
+
+| Encoder turn | CHORDS | BASS / B+CH | ARP |
+| --- | --- | --- | --- |
+| Blue | — | Bass octave | Note set |
+| Ochre | — | Bass source note | Arp octave |
+| Grey | FEEL (humanize) | Swing | Span in CHORD mode / swing in MELODY mode |
+| Red | — | — | CARRY / RESTART |
+
+### Chord set browser
+
+Access with a single Ochre click from the main menu.
+
+- **Blue:** turn = navigate filters; click = toggle filter.
+- **Ochre:** turn = browse chord sets; click = load selected set.
+- **Grey:** click = exit browser.
+- **Red:** click = arm DELETE ? for a MINE set; click again within three seconds to confirm.
+
+For full details on chord assignment, octave shifting, voicings and playback parameters, see the detailed sections below.
+
 ## 1. Getting started
 
 Install `maestro.pack` as described in the [README](README.md). Select a synth sound, hold Shift and press the sequencer key to select MAESTRO. Press the sequencer key to toggle it on or off. After a restart, the sequencer starts off; the saved settings are restored separately.
