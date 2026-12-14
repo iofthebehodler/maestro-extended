@@ -1,8 +1,8 @@
 # Maestro Extended — User manual
 
-Version 139 · OP-1 Field / open-field
+Version 155 · OP-1 Field / open-field
 
-**Release status:** The v139 compiled pack is supplied by the project maintainer. Host regression checks passed; full hardware regression has not been independently established.
+**Release status:** The v155 compiled pack is supplied by the project maintainer. The maintainer reports successful device testing; comprehensive independent hardware regression has not been established.
 
 ## QUICK START GUIDE
 
@@ -21,11 +21,11 @@ MAESTRO has four settings screens. Encoder turns adjust the values shown in the 
 - Double-click = save custom chord set; click once more within three seconds to confirm blinking SAVE ?.
 
 **Grey encoder**
-- Turn = melody black-key method selection.
-- Click = toggle MELODY / CHORD mode (confirm PUSH instead when a chord assignment is pending).
+- Turn = CHORDS / MELODY mode selection.
+- Click = confirm a pending PUSH chord assignment.
 
 **Red encoder**
-- Turn = CHORDS / BASS / BASS + CHORDS (B+CH) / ARP selection.
+- Turn = CHORD / BASS / BASS + CHORDS (B+CH) / ARP selection.
 - Single-click = toggle playback settings menu.
 - Double-click = mute / unmute left-hand chords.
 
@@ -38,13 +38,15 @@ MAESTRO has four settings screens. Encoder turns adjust the values shown in the 
 - **Grey encoder turn** = chord type / extension selection (TRIAD through 13TH).
 - **Red encoder turn** = chord FREE / HOLD.
 
+Only Blue, Ochre and Grey turns in this chord-editing menu re-articulate the sounding edited chord on actual value changes. Red and all encoder turns in the other three menus do not request a new strike. Clocked bass and arp playback continues normally.
+
 Shift + right-hand piano key selects the root of the selected chord chromatically. Shift + Ochre click restores the loaded progression.
 
 ### 3. BASS / ARP SETTINGS MENU (PLAYBACK SETTINGS)
 
 *Access or exit with a single Red encoder click. Available settings depend on the selected playback mode.*
 
-| Encoder turn | CHORDS | BASS / B+CH | ARP |
+| Encoder turn | CHORD | BASS / B+CH | ARP |
 | --- | --- | --- | --- |
 | Blue | Strum | Bass pattern | Arp pattern |
 | Ochre | Strum order | Rate | Rate |
@@ -57,11 +59,11 @@ Red single-click returns to the main menu; Red double-click toggles harmonic mut
 
 *Access by holding Shift while playback settings are displayed. Release Shift to return to playback settings.*
 
-| Encoder turn | CHORDS | BASS / B+CH | ARP |
+| Encoder turn | CHORD | BASS / B+CH | ARP |
 | --- | --- | --- | --- |
 | Blue | — | Bass octave | Note set |
 | Ochre | — | Bass source note | Arp octave |
-| Grey | FEEL (humanize) | Swing | Span in CHORD mode / swing in MELODY mode |
+| Grey | FEEL (humanize) | Swing | Span in CHORDS mode / swing in MELODY mode |
 | Red | — | — | CARRY / RESTART |
 
 ### Chord set browser
@@ -81,7 +83,7 @@ Install `maestro.pack` as described in the [README](README.md). Select a synth s
 
 The 24 physical keys are divided into two groups of 12. The left group holds a progression of chords; the right group changes function between CHORDS and MELODY. Each circular tile corresponds to a key.
 
-The main header displays the musical key (C for major, C MIN for minor, with octave offsets as applicable), preset name and number, black-key method in MELODY only, grey CHORD / MELODY, then red CHORDS / BASS / B+CH / ARP. The red playback value is always visible, including ordinary chord playback. PUSH temporarily replaces the method label when confirming an assignment. The header values retain their fixed font size and baseline. HOLD is shown in the Shift menu only.
+The main header displays the musical key (C for major, C MIN for minor, with octave offsets as applicable), preset name and number, grey CHORDS / MELODY, then red CHORD / BASS / B+CH / ARP. The red playback value is always visible, including ordinary chord playback. PUSH temporarily replaces the Grey mode label when confirming an assignment. The header values retain their fixed font size and baseline. HOLD is shown in the Shift menu only.
 
 ## 2. Main controls
 
@@ -89,33 +91,25 @@ The main header displays the musical key (C for major, C MIN for minor, with oct
 | --- | --- | --- |
 | Blue | Musical key (24 major/minor choices) | Restore selected chord, restore the most recently cleared slot, or cancel a pending assignment |
 | Ochre | Preset or saved progression | Single-click: browser; double-click: arm SAVE ?; click again to confirm |
-| Grey | Black-key Melody method | Switch CHORD / MELODY, or confirm a pending PUSH assignment first |
-| Red | CHORDS → BASS → B+CH → ARP | Single-click: playback settings; double-click: mute left chords |
+| Grey | CHORDS / MELODY | Confirm a pending PUSH assignment only |
+| Red | CHORD → BASS → B+CH → ARP | Single-click: playback settings; double-click: mute left chords |
 
 Changing the musical key transposes the chords relative to the new tonic. FEEL (humanize) introduces variation in timing and velocity during chord playback; open playback settings with a Red click and turn Grey to adjust it.
 
 ## 3. CHORDS and MELODY
 
-### CHORD (chord suggestions)
+### CHORDS (chord suggestions)
 
 Play a left-hand key to sound its chord and make it the harmonic reference. The right side offers twelve related chord suggestions; play them to audition them. White-key suggestions favor the selected key, while black-key suggestions explore outside it. The suggestion library is inherited from the original Maestro; this edition also incorporates a voice-leading preference when ranking suggestions.
 
 ### MELODY
 
 
-Press Grey to change the right-hand side into a melodic keyboard (unless confirming a pending assignment). Play a left chord to change the reference harmony. The right-hand white keys ascend through its chord tones; black keys supply additional notes. Each group ascends independently, so the complete right-hand keyboard is not necessarily one continuous ascending scale.
+Turn Grey to select MELODY. Play a left chord to change the reference harmony. The right-hand white keys ascend through the existing chord-tone voicing. The five black keys are assigned automatically according to the selected key, chord quality and extension, and neighboring white-key pitches. The allocator favors complementary notes, useful tensions and smooth local pitch movement. Octave equivalents may repeat; a strictly ascending keyboard is not guaranteed, especially with extended chords. There is no selectable melody method.
 
-Turn Grey on the main menu to choose the black-key allocation method. This setting remains accessible in both modes; its label is shown only in MELODY, except for the PUSH prompt.
+FEEL is on Grey in playback settings; swing and span are on the Shift layer of playback settings, as described in section 6.
 
-| Method | Behavior |
-| --- | --- |
-| SCALE | Other notes of the selected key; chord tones are used as a fallback if necessary |
-| EXTEND | Chord extensions and tensions, with preferences based on the harmony and key |
-| BLUES | Chord-quality-dependent blues-oriented note choices |
-| APPR (Approach) | Non-chord notes close to chord tones, favoring semitone approaches |
-| HYBRID | A combination of extension, approach and blues choices |
-
-The Melody method is retained in the current state. FEEL is on Grey in playback settings; swing and span are on the Shift layer of playback settings, as described in section 6.
+![MELODY mode](screenshots/melody.webp)
 
 ## 4. Reading the display
 
@@ -130,9 +124,9 @@ Chord tiles use a restrained palette based on chord quality and extension. The a
 | Teal | Suspended |
 | Dark grey | Empty slot |
 
-In MELODY, bright grey marks the first note of the current chord voicing and its octave equivalents; grey marks other chord tones, green marks other notes in the key, and blue marks chromatic notes outside it. Colors describe pitch classes, not octave position. In CHORDS, the central readout remembers the last accepted playable chord from either side, even after key release. A single white outline follows that chord; playing suggestions does not change the left-hand harmonic reference. During assignment confirmation the destination pulse temporarily replaces the outline. If a tile no longer matches the remembered chord after an edit or key change, the readout remains but the outline is suppressed. Loading a new session clears the history. In Melody, the right-hand outlines follow physically held keys as before. Muted left-hand tiles are dimmed. The individual chord tiles have no note-count dots. Dots beneath the central last-played chord indicate how many notes its voicing contains (not the number of notes currently generated by a bass or arp pattern). Tile labels use adaptive font sizing; short names have a reduced maximum size for consistency, with plain dominant seventh labels capped at 17 pixels rather than 19. All sus2 tile labels use two centered lines; other long suspended and added-ninth labels can wrap when needed. The central label stays on one line. The screenshot below shows CHORD mode with ARP playback in v130.
+In MELODY, light grey (#AEAEAE) marks the first voiced note and its octave equivalents on white keys; neutral grey (#929292) marks other white-key chord tones. Black keys use dark grey (#535353) with light grey (#D2D2D2) lettering. These colors identify keyboard roles rather than diatonic or chromatic status. In CHORDS, the central readout remembers the last accepted playable chord from either side, even after key release. A single white outline follows that chord; playing suggestions does not change the left-hand harmonic reference. During assignment confirmation the destination pulse temporarily replaces the outline. If a tile no longer matches the remembered chord after an edit or key change, the readout remains but the outline is suppressed. Loading a new session clears the history. In Melody, the right-hand outlines follow physically held keys as before. Muted left-hand tiles are dimmed. The individual chord tiles have no note-count dots. Dots beneath the central last-played chord indicate how many notes its voicing contains (not the number of notes currently generated by a bass or arp pattern). Tile labels use adaptive font sizing; short names have a reduced maximum size for consistency, with plain dominant seventh labels capped at 17 pixels rather than 19. All sus2 tile labels use two centered lines; other long suspended and added-ninth labels can wrap when needed. The central label stays on one line. The screenshot below shows the CHORDS interface, as in v154 and v155.
 
-![CHORD mode and ARP playback](screenshots/chords.webp)
+![CHORDS mode](screenshots/chords.webp)
 
 ### Chord abbreviations
 
@@ -186,7 +180,7 @@ ROOT, INV 1 and INV 2 mean root position, first inversion and second inversion. 
 
 ### Assign a suggestion to the left side
 
-1. Enter CHORD mode.
+1. Enter CHORDS mode.
 2. Hold the desired right-hand chord key and tap the left-hand destination key. The destination is not played or overwritten yet.
 3. The destination outline pulses and `PUSH` appears in the header.
 4. Press Grey within four seconds to commit the assignment. The slot flashes to confirm.
@@ -211,14 +205,15 @@ If several left keys are held, the most recently struck one is edited. Shared oc
 
 ## 6. Performance and playback
 
-Turn Red on the main menu to choose the playback mode. Click Red once to toggle playback settings; double-click Red to mute or unmute left chords without changing menus. Hold Shift on the main menu for chord editing, or hold Shift in playback settings for additional playback parameters. Release Shift to return to the underlying menu. Manual encoder retrigger gestures have been removed; automatic chord updates remain.
+Turn Red on the main menu to choose the playback mode. Click Red once to toggle playback settings; double-click Red to mute or unmute left chords without changing menus. Hold Shift on the main menu for chord editing, or hold Shift in playback settings for additional playback parameters. Release Shift to return to the underlying menu. Only Blue, Ochre and Grey turns in chord editing re-articulate the sounding edited chord when a value changes. Red does not retrigger, and none of the encoder turns in the main or playback settings menus request a new strike. Scheduled bass and arp playback continues normally.
 
 | Gesture | Function |
 | --- | --- |
 | Red single-click | Toggle playback settings |
 | Red double-click | Mute/unmute left-hand chords |
 | Shift held on main menu + Red turn | FREE / HOLD |
-| Grey press on main menu | Switch CHORD / MELODY; confirm PUSH first when pending |
+| Grey turn on main menu | Select CHORDS / MELODY |
+| Grey press on main menu | Confirm PUSH only |
 
 HOLD sustains the last left chord until the next one is played. Mute can be used after recording chords to tape to play a melody over the recording.
 
@@ -262,7 +257,7 @@ Patterns: UP, DOWN, UP-DOWN, CONVERGE, DIVERGE, THUMB, PINKY, UP IN 3RDS, RANDOM
 
 The original set browser remains available. Press Ochre briefly to open it. Turn Blue to navigate the filters and press Blue to toggle a filter; turn Ochre to navigate matching sets and press it to load. Grey closes the browser. Red arms or confirms deletion of the highlighted saved MINE progression; it does not close the browser. MINE and family filters are inclusive; mood filters narrow the results. With no filters enabled, everything is listed.
 
-To save a progression, double-click Ochre on the main menu to arm blinking SAVE ?, then click again within three seconds to confirm. Single and double clicks are distinguished by a 250 ms window. The first available slot is used; there are 64 slots. `SAVED!` indicates success and `NOT SAVED` indicates failure. The saved file includes the twelve chords, their per-slot octave offsets, musical key, FEEL (humanize), Hold and playback mode. Shared octave, Melody method and detailed playback settings belong to the current state, not to each saved progression.
+To save a progression, double-click Ochre on the main menu to arm blinking SAVE ?, then click again within three seconds to confirm. Single and double clicks are distinguished by a 250 ms window. The first available slot is used; there are 64 slots. `SAVED!` indicates success and `NOT SAVED` indicates failure. The saved file includes the twelve chords, their per-slot octave offsets, musical key, FEEL (humanize), Hold and playback mode. Shared octave and detailed playback settings belong to the current state, not to each saved progression.
 
 The `maestro` folder contains numbered JSON progression files. Back them up in disk mode. To free a slot on the instrument, highlight a MINE progression in the browser and press Red to arm the blinking DELETE ? prompt. Press Red again within three seconds, after the prompt appears, to confirm. Moving either cursor, changing a filter, closing the browser or entering disk mode cancels the request. Factory entries cannot be deleted. The currently loaded MINE progression can be deleted; the next available set is loaded. You can also delete a saved file in disk mode. Current settings are stored separately by the pack in `maestro-state`. Older progression files without octave offsets load with zero offsets. Back up both folders where accessible before switching versions; compatibility when downgrading to original Maestro is not guaranteed. **Rate compatibility:** v118 renumbered the saved bass and arp rate IDs from 0–3 to 0–8 in slow-to-fast order without migration. Recheck any existing saved bass/arp rate settings after upgrading from v117 or earlier.
 
@@ -270,4 +265,4 @@ The `maestro` folder contains numbered JSON progression files. Back them up in d
 
 See the [README](README.md) for installation, replacement and recovery. Remove the compiled file from the `packs` directory and restart to remove the sequencer. Saved progressions are separate from the pack itself. If the loader reports a pack left out, check that there is only one installed pack with the internal name `maestro` and that your open-field/base version is compatible. If the unit will not start normally, hold Help while powering on to bypass all packs for that boot.
 
-This manual describes v139. Host renderer, last-played, deletion confirmation, mocked browser/input integration and header layout checks passed during development. A compiled v139 pack has been supplied; comprehensive physical-device verification has not been independently established. The minimum compatible open-field/base release for v139, including its op1f_remove service, has not been independently established.
+This manual describes v155. Host renderer, last-played, deletion confirmation, mocked browser/input integration and header layout checks passed during development. A compiled v155 pack has been supplied; comprehensive physical-device verification has not been independently established. The minimum compatible open-field/base release for v155, including its op1f_remove service, has not been independently established.

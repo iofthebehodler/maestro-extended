@@ -4,9 +4,9 @@ An expanded edition of Maestro, the chord and melody sequencer for the Teenage E
 
 Play complete chords with single keys, explore harmonic suggestions, build custom progressions and improvise melodies. Maestro Extended retains the original chord-set library and adds a redesigned interface, deeper chord editing and more performance options.
 
-**Release: v139** · OP-1 Field OS 1.7.3 · No compilation required
+**Release: v155** · OP-1 Field OS 1.7.3 · No compilation required
 
-**v139** aligns secondary playback settings text and includes v138 gesture synchronization with CHORDI: click Red for settings, double-click Red for mute, double-click Ochre then confirm to save. [Download maestro.pack](https://github.com/iofthebehodler/maestro-extended/releases/download/v139/maestro.pack). The repository root also contains the compiled pack.
+**v155** introduces adaptive melody mapping, a four-value main menu, a grayscale melody palette and chord-edit-only encoder retriggering. [Download maestro.pack](https://github.com/iofthebehodler/maestro-extended/releases/download/v155/maestro.pack). The repository root also contains the compiled pack.
 
 ## QUICK START GUIDE
 
@@ -25,11 +25,11 @@ MAESTRO has four settings screens. Encoder turns adjust the values shown in the 
 - Double-click = save custom chord set; click once more within three seconds to confirm blinking SAVE ?.
 
 **Grey encoder**
-- Turn = melody black-key method selection.
-- Click = toggle MELODY / CHORD mode (confirm PUSH instead when a chord assignment is pending).
+- Turn = CHORDS / MELODY mode selection.
+- Click = confirm a pending PUSH chord assignment.
 
 **Red encoder**
-- Turn = CHORDS / BASS / BASS + CHORDS (B+CH) / ARP selection.
+- Turn = CHORD / BASS / BASS + CHORDS (B+CH) / ARP selection.
 - Single-click = toggle playback settings menu.
 - Double-click = mute / unmute left-hand chords.
 
@@ -42,13 +42,15 @@ MAESTRO has four settings screens. Encoder turns adjust the values shown in the 
 - **Grey encoder turn** = chord type / extension selection (TRIAD through 13TH).
 - **Red encoder turn** = chord FREE / HOLD.
 
+Only Blue, Ochre and Grey turns in this chord-editing menu re-articulate the sounding edited chord on actual value changes. Red and all encoder turns in the other three menus do not request a new strike. Clocked bass and arp playback continues normally.
+
 Shift + right-hand piano key selects the root of the selected chord chromatically. Shift + Ochre click restores the loaded progression.
 
 ### 3. BASS / ARP SETTINGS MENU (PLAYBACK SETTINGS)
 
 *Access or exit with a single Red encoder click. Available settings depend on the selected playback mode.*
 
-| Encoder turn | CHORDS | BASS / B+CH | ARP |
+| Encoder turn | CHORD | BASS / B+CH | ARP |
 | --- | --- | --- | --- |
 | Blue | Strum | Bass pattern | Arp pattern |
 | Ochre | Strum order | Rate | Rate |
@@ -61,11 +63,11 @@ Red single-click returns to the main menu; Red double-click toggles harmonic mut
 
 *Access by holding Shift while playback settings are displayed. Release Shift to return to playback settings.*
 
-| Encoder turn | CHORDS | BASS / B+CH | ARP |
+| Encoder turn | CHORD | BASS / B+CH | ARP |
 | --- | --- | --- | --- |
 | Blue | — | Bass octave | Note set |
 | Ochre | — | Bass source note | Arp octave |
-| Grey | FEEL (humanize) | Swing | Span in CHORD mode / swing in MELODY mode |
+| Grey | FEEL (humanize) | Swing | Span in CHORDS mode / swing in MELODY mode |
 | Red | — | — | CARRY / RESTART |
 
 ### Chord set browser
@@ -79,22 +81,22 @@ Access with a single Ochre click from the main menu.
 
 For full details on chord assignment, octave shifting, voicings and playback parameters, see the [user manual](MANUAL.md).
 
-| CHORD — main menu (ARP playback) | Shift — chord editing |
-| --- | --- |
-| ![CHORD mode with ARP, v130](screenshots/chords.webp) | ![Shift chord editing and root selection, v130](screenshots/chord-edit.webp) |
+| CHORDS | MELODY | Shift — chord editing |
+| --- | --- | --- |
+| ![CHORDS mode](screenshots/chords.webp) | ![MELODY mode](screenshots/melody.webp) | ![Chord editing](screenshots/chord-edit.webp) |
 
-*Screenshots supplied for v130.*
+*Maintainer-supplied screenshots showing the v154 interface, unchanged in v155.*
 
 ## Features
 
 - Circular, color-coded chord and melody tiles aligned with the physical keyboard, with conventional chord notation, adaptive two-line labels for long suspended and added-ninth chords, and note-count indicators only beneath the central chord readout.
 - **CHORDS:** twelve chord suggestions derived from the selected left-hand chord. One persistent last-played chord readout and white outline follow the most recent chord played on either side, even after release.
-- **MELODY:** chord tones on the right-hand white keys, with five methods for allocating complementary notes to the black keys.
+- **MELODY:** chord tones on the right-hand white keys, with automatic context-aware complementary notes on the black keys, taking the key, chord and neighboring white-key pitches into account.
 - Chord extensions through the 13th, plus 19 inversion/register and voicing choices, including open, drop-2, drop-3 and spread voicings.
 - Chromatic root editing, confirmed chord assignment, individual slot clearing and octave offsets.
 - Chord, bass, arpeggio and combined bass + chord playback; strum, FEEL (humanize), hold and left-hand mute controls; nine bass and arpeggio rates from half notes to thirty-second-note triplets.
 - Original preset browser and up to 64 saved user progressions.
-- Grey click switches CHORD / MELODY (pending PUSH takes priority). Red click toggles playback settings; Red double-click mutes left chords. Shift exposes contextual editing or additional playback parameters. Confirmed deletion of MINE progressions is available in the browser.
+- Grey turn selects CHORDS / MELODY; Grey click confirms PUSH only. Red click toggles playback settings; Red double-click mutes left chords. Shift exposes contextual editing or additional playback parameters. Confirmed deletion of MINE progressions is available in the browser.
 
 ## Download and installation
 
@@ -108,15 +110,15 @@ Download `maestro.pack` from the [Releases](https://github.com/iofthebehodler/ma
 
 Alternatively, the open-field installation page can accept local pack files via its pack controls.
 
-**This is a replacement, not a separate sequencer:** v139 uses the same internal `maestro` identifier as the original. Do not install both simultaneously, even under different filenames. The original v10 documentation specifies open-field 0.14 or later; the minimum compatible release for v139 has not been independently established. Use a compatible, up-to-date open-field/base installation and consult the release notes for tested versions.
+**This is a replacement, not a separate sequencer:** v155 uses the same internal `maestro` identifier as the original. Do not install both simultaneously, even under different filenames. The original v10 documentation specifies open-field 0.14 or later; the minimum compatible release for v155 has not been independently established. Use a compatible, up-to-date open-field/base installation and consult the release notes for tested versions.
 
 If startup fails, hold the Help (speech bubble) key while powering on to start without packs. You can then remove or replace the file in disk mode. Back up your progressions before changing versions; newer chord and voicing options may not be understood by the original pack. v118 introduced new rate IDs, so recheck saved bass and arpeggiator rates when upgrading from v117 or earlier.
 
 ## Documentation
 
-- [User manual](MANUAL.md) — v139 controls, chord editing, performance modes and saving.
+- [User manual](MANUAL.md) — v155 controls, chord editing, performance modes and saving.
 - [Changelog](CHANGELOG.md) — changes from the original v10 baseline.
-- [Modification source](modifications/README.md) — selected implementation excerpts and graphics components. These are not a complete buildable source tree for Maestro.
+- [Modification source](modifications/README.md) — selected implementation excerpts and graphics components. These historical excerpts do not reflect all v155 changes and are not a complete buildable source tree for Maestro.
 
 ## Credits and project scope
 

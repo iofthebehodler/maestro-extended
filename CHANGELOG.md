@@ -1,5 +1,13 @@
 # Changelog
 
+## v155 — adaptive melody, display and retrigger refinement (v140–v155)
+
+- Replace five selectable black-key melody methods with one deterministic context-aware allocator; preserve white-key chord tones and favor useful complementary notes near adjacent white-key pitches.
+- Main menu has four values. Grey turn selects CHORDS / MELODY, Grey click confirms PUSH only; Red selects CHORD / BASS / B+CH / ARP. Align the Grey value with the chord-editing column.
+- Final melody palette: light-grey anchor, neutral-grey other white keys, dark-grey black keys with light-grey text. Left-hand chord colors and selection outlines remain unchanged.
+- Only Blue, Ochre and Grey turns in chord editing re-articulate the sounding edited chord on value changes; Red and other menu turns do not request a strike. Scheduled playback continues.
+- Maintainer-supplied compiled pack: internal version 155 verified; successful device testing reported. Three new screenshots show the v154 interface retained by v155. Private source is not included.
+
 ## v139 — gesture synchronization and secondary menu alignment (v138–v139)
 
 - Red single-click toggles playback settings; double-click toggles harmonic mute.
