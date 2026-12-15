@@ -1,5 +1,14 @@
 # Changelog
 
+## v164 — explicit copy arming and overlapping chord playback
+
+- Ordinary overlapping chord presses play normally; neither left-to-left nor right-to-left overlap initiates copying. Left-hand chords and right-hand suggestions can sound together in chord playback.
+- In CHORDS mode, hold a populated chord key and click Ochre to arm blinking COPY?. The most recently pressed, still-held eligible chord is the source, regardless of side.
+- Tap a different left-hand destination to commit silently. Its outline flashes three times. No second encoder confirmation is needed. Blue cancels; an unused request expires after four seconds.
+- The central last-played readout and white outline follow the newest played chord. Releasing suggestions does not restart another held chord.
+- Retain silent empty-slot initialization, octave offsets, saved-state formats and the existing single-line arpeggiator. v161 double-tap and v162 sustained-hold experiments were superseded by v163/v164.
+- Compiled pack supplied by the maintainer, who reports successful hardware operation.
+
 ## v160 — silent empty-slot initialization
 
 - Holding an empty left-hand tile and entering Shift chord editing initializes C major (0 ROOT / MAJ / TRIAD / FREE) without generating notes or starting bass/arpeggiator playback.
