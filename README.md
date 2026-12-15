@@ -4,9 +4,9 @@ An expanded edition of Maestro, the chord and melody sequencer for the Teenage E
 
 Play complete chords with single keys, explore harmonic suggestions, build custom progressions and improvise melodies. Maestro Extended retains the original chord-set library and adds a redesigned interface, deeper chord editing and more performance options.
 
-**Development baseline: v164 · Published release: v159** · OP-1 Field OS 1.7.3 · No compilation required
+**Release: v164** · OP-1 Field OS 1.7.3 · No compilation required
 
-**v164** restores ordinary overlapping chord playback and introduces explicit Ochre-armed chord copying from either side. The newest held chord becomes the source; tapping a destination commits silently and flashes its outline. Empty-slot initialization remains silent. Successful hardware operation is reported by the maintainer. The v164 binary is prepared for publication; use the [releases page](https://github.com/iofthebehodler/maestro-extended/releases) for published downloads.
+**v164** restores ordinary overlapping chord playback and introduces explicit Ochre-armed chord copying from either side. The newest held chord becomes the source; tapping a destination commits silently and flashes its outline. Empty-slot initialization remains silent. Successful hardware operation is reported by the maintainer. [Download maestro.pack (v164)](https://github.com/iofthebehodler/maestro-extended/releases/download/v164/maestro.pack). The repository root also contains the compiled pack.
 
 ## QUICK START GUIDE
 
