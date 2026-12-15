@@ -1,8 +1,8 @@
 # Maestro Extended — User manual
 
-Version 160 · OP-1 Field / open-field
+Version 164 · OP-1 Field / open-field
 
-**Release status:** The v160 compiled pack is supplied by the maintainer, who reports successful operation on hardware. Comprehensive independent hardware regression has not been established.
+**Release status:** The v164 compiled pack is supplied by the maintainer, who reports successful operation on hardware. Comprehensive independent hardware regression has not been established.
 
 ## QUICK START GUIDE
 
@@ -17,7 +17,7 @@ MAESTRO has four settings screens. Encoder turns adjust the values shown in the 
 
 **Ochre encoder**
 - Turn = chord set selection.
-- Single-click = confirm blinking COPY? when a copy is pending; otherwise enter chord set browser.
+- Single-click = arm blinking COPY? when a populated chord key is held in CHORDS mode; otherwise enter chord set browser with no chord held.
 - Double-click = save custom chord set; click once more within three seconds to confirm blinking SAVE ?.
 
 **Grey encoder**
@@ -70,13 +70,13 @@ Red single-click returns to the main menu; Red double-click toggles harmonic mut
 
 ### Copy, create and clear chords
 
-- In CHORDS mode, hold any populated left or right chord key and tap another left-hand key. Click Ochre while COPY? blinks to commit the copy; click Blue to cancel. The destination is unchanged until confirmation.
+- In CHORDS mode, hold a populated left or right chord key, click Ochre to arm blinking COPY?, then tap a different left-hand destination to copy silently. The newest still-held chord is the source. The destination outline flashes three times; no further confirmation is required. Blue cancels, or the request expires after four seconds. Ordinary overlapping presses play normally.
 - Hold an empty left-hand key and hold Shift to create a C major triad silently for editing.
 - Hold a left-hand key and click Blue to clear its slot. If COPY? is pending, Blue cancels the copy instead. With no key held, Blue restores the most recently cleared slot or the selected chord.
 
 ### Chord set browser
 
-Access with a single Ochre click from the main menu.
+Access with a single Ochre click from the main menu with no chord held.
 
 - **Blue:** turn = navigate filters; click = toggle filter.
 - **Ochre:** turn = browse chord sets; click = load selected set.
@@ -91,14 +91,14 @@ Install `maestro.pack` as described in the [README](README.md). Select a synth s
 
 The 24 physical keys are divided into two groups of 12. The left group holds a progression of chords; the right group changes function between CHORDS and MELODY. Each circular tile corresponds to a key.
 
-The main header displays the musical key (C for major, C MIN for minor, with octave offsets as applicable), preset name and number, grey CHORDS / MELODY, then red CHORD / BASS / B+CH / ARP. The red playback value is always visible, including ordinary chord playback. COPY? temporarily replaces the Ochre chord-set label when confirming a copy. Grey retains its CHORDS / MELODY value. The header values retain their fixed font size and baseline. HOLD is shown in the Shift menu only.
+The main header displays the musical key (C for major, C MIN for minor, with octave offsets as applicable), preset name and number, grey CHORDS / MELODY, then red CHORD / BASS / B+CH / ARP. The red playback value is always visible, including ordinary chord playback. COPY? temporarily replaces the Ochre chord-set label while a copy is armed. Grey retains its CHORDS / MELODY value. The header values retain their fixed font size and baseline. HOLD is shown in the Shift menu only.
 
 ## 2. Main controls
 
 | Encoder | Turn | Press |
 | --- | --- | --- |
 | Blue | Musical key (24 major/minor choices) | Restore selected chord, restore the most recently cleared slot, or cancel a pending assignment |
-| Ochre | Preset or saved progression | Confirm COPY? if pending; otherwise single-click: browser; double-click: arm SAVE ?; click again to confirm |
+| Ochre | Preset or saved progression | With a chord held: arm COPY?; otherwise single-click: browser; double-click: arm SAVE ?; click again to confirm |
 | Grey | CHORDS / MELODY | No main-menu assignment action |
 | Red | CHORD → BASS → B+CH → ARP | Single-click: playback settings; double-click: mute left chords |
 
@@ -108,7 +108,7 @@ Changing the musical key transposes the chords relative to the new tonic. FEEL (
 
 ### CHORDS (chord suggestions)
 
-Play a left-hand key to sound its chord and make it the harmonic reference. The right side offers twelve related chord suggestions; play them to audition them. Releasing the final right-hand suggestion does not restart the held or latched left-hand chord. The harmonic reference remains available for the next intentional note press. White-key suggestions favor the selected key, while black-key suggestions explore outside it. The suggestion library is inherited from the original Maestro; this edition also incorporates a voice-leading preference when ranking suggestions.
+Play a left-hand key to sound its chord and make it the harmonic reference. The right side offers twelve related chord suggestions; play them to audition them. In chord playback, overlapping left-hand chords and right-hand suggestions can sound together; the readout and white outline follow the newest played chord. Overlaps do not initiate copying. Releasing the final right-hand suggestion does not restart the held or latched left-hand chord. The harmonic reference remains available for the next intentional note press. White-key suggestions favor the selected key, while black-key suggestions explore outside it. The suggestion library is inherited from the original Maestro; this edition also incorporates a voice-leading preference when ranking suggestions.
 
 ### MELODY
 
@@ -132,7 +132,7 @@ Chord tiles use a restrained palette based on chord quality and extension. The a
 | Teal | Suspended |
 | Dark grey | Empty slot |
 
-In MELODY, light grey (#AAAAAA) marks the first voiced note and its octave equivalents on white keys; neutral grey (#929292) marks other white-key chord tones. Black keys use dark grey (#535353) with light grey (#D2D2D2) lettering. These colors identify keyboard roles rather than diatonic or chromatic status. In CHORDS, the central readout remembers the last accepted playable chord from either side, even after key release. A single white outline follows that chord; playing suggestions does not change the left-hand harmonic reference. During assignment confirmation the destination pulse temporarily replaces the outline. If a tile no longer matches the remembered chord after an edit or key change, the readout remains but the outline is suppressed. Loading a new session clears the history. In Melody, the right-hand outlines follow physically held keys as before. Muted left-hand tiles are dimmed. The individual chord tiles have no note-count dots. Dots beneath the central last-played chord indicate how many notes its voicing contains (not the number of notes currently generated by a bass or arp pattern). Tile labels use adaptive font sizing; short names have a reduced maximum size for consistency, with plain dominant seventh labels capped at 17 pixels rather than 19. All sus2 tile labels use two centered lines; other long suspended and added-ninth labels can wrap when needed. The central label stays on one line. The screenshot below shows the CHORDS interface, from v154, before the recent anchor-brightness and copy-confirmation changes.
+In MELODY, light grey (#AAAAAA) marks the first voiced note and its octave equivalents on white keys; neutral grey (#929292) marks other white-key chord tones. Black keys use dark grey (#535353) with light grey (#D2D2D2) lettering. These colors identify keyboard roles rather than diatonic or chromatic status. In CHORDS, the central readout remembers the last accepted playable chord from either side, even after key release. A single white outline follows that chord; playing suggestions does not change the left-hand harmonic reference. After a silent copy commit, the destination outline flashes three times as completion feedback. If a tile no longer matches the remembered chord after an edit or key change, the readout remains but the outline is suppressed. Loading a new session clears the history. In Melody, the right-hand outlines follow physically held keys as before. Muted left-hand tiles are dimmed. The individual chord tiles have no note-count dots. Dots beneath the central last-played chord indicate how many notes its voicing contains (not the number of notes currently generated by a bass or arp pattern). Tile labels use adaptive font sizing; short names have a reduced maximum size for consistency, with plain dominant seventh labels capped at 17 pixels rather than 19. All sus2 tile labels use two centered lines; other long suspended and added-ninth labels can wrap when needed. The central label stays on one line. The screenshot below shows the CHORDS interface, from v154, before the recent anchor-brightness and copy-confirmation changes.
 
 ![CHORDS mode](screenshots/chords.webp)
 
@@ -189,11 +189,11 @@ ROOT, INV 1 and INV 2 mean root position, first inversion and second inversion. 
 ### Copy a chord to the left side
 
 1. Enter CHORDS mode.
-2. Hold a populated left-hand chord or right-hand suggestion key and tap a different left-hand destination. The destination is not overwritten yet.
-3. The destination outline pulses and `COPY?` blinks beneath Ochre.
-4. Click Ochre to commit the copy. You can release the keys before confirming.
+2. Hold a populated left-hand chord or right-hand suggestion key.
+3. Click Ochre. `COPY?` immediately blinks; if several chord keys are held, the newest still-held eligible chord is selected as source, regardless of side.
+4. Tap a different left-hand destination. The copy commits silently, including into an empty slot, and the destination outline flashes three times. No further confirmation is needed.
 
-Click Blue to cancel, or allow the request to expire. Copy confirmation takes precedence over opening the browser or saving a progression.
+Ordinary overlapping key presses sound normally and never arm copying. Click Blue to cancel, or allow the four-second request to expire. Copy arming takes precedence over opening the browser or saving a progression. Left-to-left copying transfers the individual octave offset; right-to-left copying retains the destination offset.
 
 ### Build a chord in an empty slot
 
@@ -267,7 +267,7 @@ Patterns: UP, DOWN, UP-DOWN, CONVERGE, DIVERGE, THUMB, PINKY, UP IN 3RDS, RANDOM
 
 ## 7. Presets and saved progressions
 
-The original set browser remains available. Press Ochre briefly to open it. Turn Blue to navigate the filters and press Blue to toggle a filter; turn Ochre to navigate matching sets and press it to load. Grey closes the browser. Red arms or confirms deletion of the highlighted saved MINE progression; it does not close the browser. MINE and family filters are inclusive; mood filters narrow the results. With no filters enabled, everything is listed.
+The original set browser remains available. Press Ochre briefly with no chord held to open it. Turn Blue to navigate the filters and press Blue to toggle a filter; turn Ochre to navigate matching sets and press it to load. Grey closes the browser. Red arms or confirms deletion of the highlighted saved MINE progression; it does not close the browser. MINE and family filters are inclusive; mood filters narrow the results. With no filters enabled, everything is listed.
 
 To save a progression, double-click Ochre on the main menu to arm blinking SAVE ?, then click again within three seconds to confirm. Single and double clicks are distinguished by a 250 ms window. The first available slot is used; there are 64 slots. `SAVED!` indicates success and `NOT SAVED` indicates failure. The saved file includes the twelve chords, their per-slot octave offsets, musical key, FEEL (humanize), Hold and playback mode. Shared octave and detailed playback settings belong to the current state, not to each saved progression.
 
@@ -277,4 +277,4 @@ The `maestro` folder contains numbered JSON progression files. Back them up in d
 
 See the [README](README.md) for installation, replacement and recovery. Remove the compiled file from the `packs` directory and restart to remove the sequencer. Saved progressions are separate from the pack itself. If the loader reports a pack left out, check that there is only one installed pack with the internal name `maestro` and that your open-field/base version is compatible. If the unit will not start normally, hold Help while powering on to bypass all packs for that boot.
 
-This manual describes v160. Host renderer, last-played, deletion confirmation, mocked browser/input integration and header layout checks passed during development. A compiled v160 pack has been supplied and the maintainer reports successful hardware operation; comprehensive independent verification has not been established. The minimum compatible open-field/base release for v160, including its op1f_remove service, has not been independently established.
+This manual describes v164. Host renderer, last-played, deletion confirmation, mocked browser/input integration and header layout checks passed during development. A compiled v164 pack has been supplied and the maintainer reports successful hardware operation; comprehensive independent verification has not been established. The minimum compatible open-field/base release for v164, including its op1f_remove service, has not been independently established.
