@@ -6,7 +6,7 @@ The historical integration excerpts document the v116 baseline; [v121 additions]
 
 ## Current release versus historical excerpts
 
-The compiled v164 release uses explicit Ochre-armed copying, silent destination commits, overlapping chord playback and silent empty-slot initialization. The historical control, harmony and display excerpts below do not implement all current behavior. Consult the [current manual](../MANUAL.md) and [changelog](../CHANGELOG.md) for authoritative user-facing controls. Private upstream source remains excluded.
+The compiled v165 build adds unshifted hold-key + Blue deletion and removes Shift + Ochre whole-set restoration. It retains explicit Ochre-armed copying, silent destination commits, overlapping chord playback and silent empty-slot initialization. The historical control, harmony and display excerpts below do not implement all current behavior. Consult the [current manual](../MANUAL.md) and [changelog](../CHANGELOG.md) for authoritative user-facing controls. Private upstream source remains excluded.
 
 ## Contents
 
