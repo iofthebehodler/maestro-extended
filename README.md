@@ -4,9 +4,9 @@ An expanded edition of Maestro, the chord and melody sequencer for the Teenage E
 
 Play complete chords with single keys, explore harmonic suggestions, build custom progressions and improvise melodies. Maestro Extended retains the original chord-set library and adds a redesigned interface, deeper chord editing and more performance options.
 
-**Release: v155** · OP-1 Field OS 1.7.3 · No compilation required
+**Release: v156** · OP-1 Field OS 1.7.3 · No compilation required
 
-**v155** introduces adaptive melody mapping, a four-value main menu, a grayscale melody palette and chord-edit-only encoder retriggering. [Download maestro.pack](https://github.com/iofthebehodler/maestro-extended/releases/download/v155/maestro.pack). The repository root also contains the compiled pack.
+**v156** fixes an unwanted chord restart on right-hand suggestion release and slightly reduces the MELODY anchor-note brightness. It retains v155’s adaptive melody mapping and four-value main menu. [Download maestro.pack](https://github.com/iofthebehodler/maestro-extended/releases/download/v156/maestro.pack). The repository root also contains the compiled pack.
 
 ## QUICK START GUIDE
 
@@ -85,7 +85,7 @@ For full details on chord assignment, octave shifting, voicings and playback par
 | --- | --- | --- |
 | ![CHORDS mode](screenshots/chords.webp) | ![MELODY mode](screenshots/melody.webp) | ![Chord editing](screenshots/chord-edit.webp) |
 
-*Maintainer-supplied screenshots showing the v154 interface, unchanged in v155.*
+*Maintainer-supplied screenshots showing the v154 interface, representative of v156; anchor-note brightness is slightly reduced in v156.*
 
 ## Features
 
@@ -110,15 +110,15 @@ Download `maestro.pack` from the [Releases](https://github.com/iofthebehodler/ma
 
 Alternatively, the open-field installation page can accept local pack files via its pack controls.
 
-**This is a replacement, not a separate sequencer:** v155 uses the same internal `maestro` identifier as the original. Do not install both simultaneously, even under different filenames. The original v10 documentation specifies open-field 0.14 or later; the minimum compatible release for v155 has not been independently established. Use a compatible, up-to-date open-field/base installation and consult the release notes for tested versions.
+**This is a replacement, not a separate sequencer:** v156 uses the same internal `maestro` identifier as the original. Do not install both simultaneously, even under different filenames. The original v10 documentation specifies open-field 0.14 or later; the minimum compatible release for v156 has not been independently established. Use a compatible, up-to-date open-field/base installation and consult the release notes for tested versions.
 
 If startup fails, hold the Help (speech bubble) key while powering on to start without packs. You can then remove or replace the file in disk mode. Back up your progressions before changing versions; newer chord and voicing options may not be understood by the original pack. v118 introduced new rate IDs, so recheck saved bass and arpeggiator rates when upgrading from v117 or earlier.
 
 ## Documentation
 
-- [User manual](MANUAL.md) — v155 controls, chord editing, performance modes and saving.
+- [User manual](MANUAL.md) — v156 controls, chord editing, performance modes and saving.
 - [Changelog](CHANGELOG.md) — changes from the original v10 baseline.
-- [Modification source](modifications/README.md) — selected implementation excerpts and graphics components. These historical excerpts do not reflect all v155 changes and are not a complete buildable source tree for Maestro.
+- [Modification source](modifications/README.md) — selected implementation excerpts and graphics components. These historical excerpts do not reflect all v156 changes and are not a complete buildable source tree for Maestro.
 
 ## Credits and project scope
 

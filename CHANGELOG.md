@@ -1,5 +1,11 @@
 # Changelog
 
+## v156 — note-release fix and root-note brightness
+
+- Remove the automatic restart of the held or latched left-hand chord when the final right-hand chord suggestion is released in CHORDS mode. Preserve the harmonic reference and normal intentional note presses.
+- Reduce the MELODY anchor-note fill from `#AEAEAE` to `#AAAAAA`; all other colors remain unchanged.
+- Preserve v155 encoder-turn retrigger rules, adaptive melody allocation and controls. Existing screenshots are retained. Maintainer-supplied compiled pack, internal version 156 verified.
+
 ## v155 — adaptive melody, display and retrigger refinement (v140–v155)
 
 - Replace five selectable black-key melody methods with one deterministic context-aware allocator; preserve white-key chord tones and favor useful complementary notes near adjacent white-key pitches.
