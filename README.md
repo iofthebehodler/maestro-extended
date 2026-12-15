@@ -6,7 +6,7 @@ Play complete chords with single keys, explore harmonic suggestions, build custo
 
 **Release: v159** · OP-1 Field OS 1.7.3 · No compilation required
 
-**v159** adds left-to-left chord copying, Ochre COPY? confirmation and initialization of empty chord slots for editing. It retains v156's note-release fix and adaptive melody mapping. The maintainer reports successful hardware testing. The compiled v159 pack is prepared for publication; see [Releases](https://github.com/iofthebehodler/maestro-extended/releases) for available downloads.
+**v159** adds left-to-left chord copying, Ochre COPY? confirmation and initialization of empty chord slots for editing. It retains v156's note-release fix and adaptive melody mapping. The maintainer reports successful hardware testing. [Download maestro.pack (v159)](https://github.com/iofthebehodler/maestro-extended/releases/download/v159/maestro.pack). The repository root also contains the compiled pack.
 
 ## QUICK START GUIDE
 
