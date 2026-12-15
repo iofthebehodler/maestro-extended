@@ -4,9 +4,9 @@ An expanded edition of Maestro, the chord and melody sequencer for the Teenage E
 
 Play complete chords with single keys, explore harmonic suggestions, build custom progressions and improvise melodies. Maestro Extended retains the original chord-set library and adds a redesigned interface, deeper chord editing and more performance options.
 
-**Release: v164** · OP-1 Field OS 1.7.3 · No compilation required
+**Development baseline: v165 · Published release: v164** · OP-1 Field OS 1.7.3 · No compilation required
 
-**v164** restores ordinary overlapping chord playback and introduces explicit Ochre-armed chord copying from either side. The newest held chord becomes the source; tapping a destination commits silently and flashes its outline. Empty-slot initialization remains silent. Successful hardware operation is reported by the maintainer. [Download maestro.pack (v164)](https://github.com/iofthebehodler/maestro-extended/releases/download/v164/maestro.pack). The repository root also contains the compiled pack.
+**v165** simplifies chord deletion: hold a left-hand chord key and click Blue, without Shift. It removes the redundant Shift + Ochre whole-set restore gesture while preserving individual slot restoration and all v164 copy and playback behavior. Successful hardware operation is reported by the maintainer. The v165 binary is prepared for publication; [download the published v164 pack](https://github.com/iofthebehodler/maestro-extended/releases/download/v164/maestro.pack) until the new release is uploaded.
 
 ## QUICK START GUIDE
 
@@ -17,7 +17,7 @@ MAESTRO has four settings screens. Encoder turns adjust the values shown in the 
 **Blue encoder**
 - Turn = musical key / scale selection.
 - Click = cancel pending copy first; otherwise restore chord or cleared slot.
-- Hold a left-hand chord key + click = clear that slot if no copy is pending.
+- Hold a left-hand chord key + click = clear that slot if no copy is pending; Shift is not required. If several left-hand keys are held, the newest is selected.
 
 **Ochre encoder**
 - Turn = chord set selection.
@@ -44,7 +44,7 @@ MAESTRO has four settings screens. Encoder turns adjust the values shown in the 
 
 Only Blue, Ochre and Grey turns in this chord-editing menu re-articulate the sounding edited chord on actual value changes. Red and all encoder turns in the other three menus do not request a new strike. Clocked bass and arp playback continues normally.
 
-Shift + right-hand piano key selects the root of the selected chord chromatically. Shift + Ochre click restores the loaded progression.
+Shift + right-hand piano key selects the root of the selected chord chromatically.
 
 Hold an empty left-hand key and enter this Shift menu to silently initialize a C major triad (0 ROOT / MAJ / TRIAD / FREE), regardless of the selected key. Subsequent chord edits audition normally; releasing without editing remains silent.
 
@@ -76,7 +76,7 @@ Red single-click returns to the main menu; Red double-click toggles harmonic mut
 
 - In CHORDS mode, hold a populated left or right chord key, click Ochre to arm blinking COPY?, then tap a different left-hand destination to copy silently. The newest still-held chord is the source. The destination outline flashes three times; no further confirmation is required. Blue cancels, or the request expires after four seconds. Ordinary overlapping presses play normally.
 - Hold an empty left-hand key and hold Shift to create a C major triad silently for editing.
-- Hold a left-hand key and click Blue to clear its slot. If COPY? is pending, Blue cancels the copy instead. With no key held, Blue restores the most recently cleared slot or the selected chord.
+- Hold a left-hand key and click Blue to clear its slot (no Shift required). The outline flashes three times. If COPY? is pending, Blue cancels the copy instead. With no key held, Blue restores the most recently cleared slot or the selected chord. To restore the entire progression, select another chord set and return.
 
 ### Chord set browser
 
@@ -93,7 +93,7 @@ For full details on chord assignment, octave shifting, voicings and playback par
 | --- | --- | --- |
 | ![CHORDS mode](screenshots/chords.webp) | ![MELODY mode](screenshots/melody.webp) | ![Chord editing](screenshots/chord-edit.webp) |
 
-*Maintainer-supplied screenshots showing the v154 interface, representative of normal v164 operation; the screenshots predate the COPY? gesture and the reduced anchor-note brightness.*
+*Maintainer-supplied screenshots showing the v154 interface, representative of normal v165 operation; the screenshots predate the COPY? gesture and the reduced anchor-note brightness.*
 
 ## Features
 
@@ -118,15 +118,15 @@ Download `maestro.pack` from the [Releases](https://github.com/iofthebehodler/ma
 
 Alternatively, the open-field installation page can accept local pack files via its pack controls.
 
-**This is a replacement, not a separate sequencer:** v164 uses the same internal `maestro` identifier as the original. Do not install both simultaneously, even under different filenames. The original v10 documentation specifies open-field 0.14 or later; the minimum compatible release for v164 has not been independently established. Use a compatible, up-to-date open-field/base installation and consult the release notes for tested versions.
+**This is a replacement, not a separate sequencer:** v165 uses the same internal `maestro` identifier as the original. Do not install both simultaneously, even under different filenames. The original v10 documentation specifies open-field 0.14 or later; the minimum compatible release for v165 has not been independently established. Use a compatible, up-to-date open-field/base installation and consult the release notes for tested versions.
 
 If startup fails, hold the Help (speech bubble) key while powering on to start without packs. You can then remove or replace the file in disk mode. Back up your progressions before changing versions; newer chord and voicing options may not be understood by the original pack. v118 introduced new rate IDs, so recheck saved bass and arpeggiator rates when upgrading from v117 or earlier.
 
 ## Documentation
 
-- [User manual](MANUAL.md) — v164 controls, chord editing, performance modes and saving.
+- [User manual](MANUAL.md) — v165 controls, chord editing, performance modes and saving.
 - [Changelog](CHANGELOG.md) — changes from the original v10 baseline.
-- [Modification source](modifications/README.md) — selected implementation excerpts and graphics components. These historical excerpts do not reflect all v164 changes and are not a complete buildable source tree for Maestro.
+- [Modification source](modifications/README.md) — selected implementation excerpts and graphics components. These historical excerpts do not reflect all v165 changes and are not a complete buildable source tree for Maestro.
 
 ## Credits and project scope
 
