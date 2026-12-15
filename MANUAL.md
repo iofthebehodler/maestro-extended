@@ -1,8 +1,8 @@
 # Maestro Extended — User manual
 
-Version 159 · OP-1 Field / open-field
+Version 160 · OP-1 Field / open-field
 
-**Release status:** The v159 compiled pack is supplied by the maintainer, who reports successful operation on hardware. Comprehensive independent hardware regression has not been established.
+**Release status:** The v160 compiled pack is supplied by the maintainer, who reports successful operation on hardware. Comprehensive independent hardware regression has not been established.
 
 ## QUICK START GUIDE
 
@@ -42,7 +42,7 @@ Only Blue, Ochre and Grey turns in this chord-editing menu re-articulate the sou
 
 Shift + right-hand piano key selects the root of the selected chord chromatically. Shift + Ochre click restores the loaded progression.
 
-Hold an empty left-hand key and enter this Shift menu to initialize a C major triad (0 ROOT / MAJ / TRIAD / FREE), regardless of the selected key.
+Hold an empty left-hand key and enter this Shift menu to silently initialize a C major triad (0 ROOT / MAJ / TRIAD / FREE), regardless of the selected key. Subsequent chord edits audition normally; releasing without editing remains silent.
 
 ### 3. BASS / ARP SETTINGS MENU (PLAYBACK SETTINGS)
 
@@ -71,7 +71,7 @@ Red single-click returns to the main menu; Red double-click toggles harmonic mut
 ### Copy, create and clear chords
 
 - In CHORDS mode, hold any populated left or right chord key and tap another left-hand key. Click Ochre while COPY? blinks to commit the copy; click Blue to cancel. The destination is unchanged until confirmation.
-- Hold an empty left-hand key and hold Shift to create a C major triad for editing.
+- Hold an empty left-hand key and hold Shift to create a C major triad silently for editing.
 - Hold a left-hand key and click Blue to clear its slot. If COPY? is pending, Blue cancels the copy instead. With no key held, Blue restores the most recently cleared slot or the selected chord.
 
 ### Chord set browser
@@ -197,7 +197,7 @@ Click Blue to cancel, or allow the request to expire. Copy confirmation takes pr
 
 ### Build a chord in an empty slot
 
-Hold the physical key corresponding to an empty left-hand tile, then hold Shift to enter chord editing. The slot initializes to C major, with Blue = 0 ROOT, Ochre = MAJ, Grey = TRIAD and Red = FREE. C is the absolute root regardless of the current musical key. Edit the resulting chord normally, including selecting a new root with the right-hand keyboard.
+Hold the physical key corresponding to an empty left-hand tile, then hold Shift to enter chord editing. The slot initializes silently to C major, with Blue = 0 ROOT, Ochre = MAJ, Grey = TRIAD and Red = FREE. C is the absolute root regardless of the current musical key. No notes or rhythmic playback start on initialization, in CHORD, BASS, B+CH or ARP. Subsequent edits with Blue, Ochre or Grey, or chromatic root selection with the right-hand keyboard, audition the chord normally. Releasing the key without editing remains silent; pressing the initialized tile again plays normally.
 
 ### Clear or restore
 
@@ -277,4 +277,4 @@ The `maestro` folder contains numbered JSON progression files. Back them up in d
 
 See the [README](README.md) for installation, replacement and recovery. Remove the compiled file from the `packs` directory and restart to remove the sequencer. Saved progressions are separate from the pack itself. If the loader reports a pack left out, check that there is only one installed pack with the internal name `maestro` and that your open-field/base version is compatible. If the unit will not start normally, hold Help while powering on to bypass all packs for that boot.
 
-This manual describes v159. Host renderer, last-played, deletion confirmation, mocked browser/input integration and header layout checks passed during development. A compiled v159 pack has been supplied and the maintainer reports successful hardware operation; comprehensive independent verification has not been established. The minimum compatible open-field/base release for v159, including its op1f_remove service, has not been independently established.
+This manual describes v160. Host renderer, last-played, deletion confirmation, mocked browser/input integration and header layout checks passed during development. A compiled v160 pack has been supplied and the maintainer reports successful hardware operation; comprehensive independent verification has not been established. The minimum compatible open-field/base release for v160, including its op1f_remove service, has not been independently established.
