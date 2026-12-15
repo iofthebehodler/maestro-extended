@@ -4,6 +4,10 @@ This directory is a conservative source supplement for the modified Maestro pack
 
 The historical integration excerpts document the v116 baseline; [v121 additions](v121-changes.md) document menu, control and rate changes. [v124 additions](v124-changes.md) document the notation and layout changes. [v126 additions](v126-changes.md) document the last-played state and dominant seventh sizing. [v130 additions](v130-changes.md) document the latest header, controls and browser changes. The standalone graphics renderer and tests in `graphics/` include the v127 sus2 refinement; the rest of the v130 changes are described in selected excerpts. They are not a complete or independently buildable source tree.
 
+## Current release versus historical excerpts
+
+The compiled v164 release uses explicit Ochre-armed copying, silent destination commits, overlapping chord playback and silent empty-slot initialization. The historical control, harmony and display excerpts below do not implement all current behavior. Consult the [current manual](../MANUAL.md) and [changelog](../CHANGELOG.md) for authoritative user-facing controls. Private upstream source remains excluded.
+
 ## Contents
 
 - `graphics/`: new 51-pixel circular renderer, geometric glyph generator and generated coverage masks; host renderer test with synthetic data; selected display and artwork integration excerpts.
