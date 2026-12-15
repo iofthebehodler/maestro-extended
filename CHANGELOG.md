@@ -1,5 +1,13 @@
 # Changelog
 
+## v159 — chord copying and empty-slot editing (v157–v159)
+
+- In CHORDS mode, hold a populated left or right chord key and tap a different left-hand destination to stage a copy. The destination remains unchanged until confirmation.
+- The blinking COPY? prompt replaces the Ochre chord-set value. Click Ochre to confirm; Blue cancels. Grey no longer confirms assignments. Copy confirmation takes precedence over browser and save gestures.
+- Hold an empty left-hand key and enter the Shift chord-editing menu to initialize C major, 0 ROOT, MAJ, TRIAD, FREE, independently of the selected musical key.
+- Retain hold-left-key + Blue click to clear an individual slot, and existing restoration controls. Pending copy cancellation takes priority over clearing.
+- v158 was rejected by the device loader; v159 implements Ochre confirmation using the working v157 baseline. Maintainer reports successful hardware operation of v157 and v159. Supplied compiled pack header identifies version 159.
+
 ## v156 — note-release fix and root-note brightness
 
 - Remove the automatic restart of the held or latched left-hand chord when the final right-hand chord suggestion is released in CHORDS mode. Preserve the harmonic reference and normal intentional note presses.
