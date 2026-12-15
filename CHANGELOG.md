@@ -1,5 +1,13 @@
 # Changelog
 
+## v165 — simplified chord deletion
+
+- Hold a left-hand chord key and click Blue to clear the slot directly; Shift is no longer required. If several left-hand keys are held, the most recently pressed one is selected.
+- Retain the three-flash deletion feedback and priority of COPY? cancellation over deletion.
+- With no chord held, Blue restores the most recently cleared slot, or the selected chord if no cleared slot is awaiting restoration.
+- Remove Shift + Ochre whole-progression restoration. Select another chord set and return to reload the original progression instead.
+- Retain v164 copy, overlapping playback, silent initialization, graphics and saved-state formats. Compiled pack supplied by the maintainer, who reports successful hardware operation.
+
 ## v164 — explicit copy arming and overlapping chord playback
 
 - Ordinary overlapping chord presses play normally; neither left-to-left nor right-to-left overlap initiates copying. Left-hand chords and right-hand suggestions can sound together in chord playback.
