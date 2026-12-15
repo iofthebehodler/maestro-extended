@@ -1,8 +1,8 @@
 # Maestro Extended — User manual
 
-Version 164 · OP-1 Field / open-field
+Version 165 · OP-1 Field / open-field
 
-**Release status:** The v164 compiled pack is supplied by the maintainer, who reports successful operation on hardware. Comprehensive independent hardware regression has not been established.
+**Release status:** The v165 compiled pack is supplied by the maintainer, who reports successful operation on hardware. Comprehensive independent hardware regression has not been established.
 
 ## QUICK START GUIDE
 
@@ -13,7 +13,7 @@ MAESTRO has four settings screens. Encoder turns adjust the values shown in the 
 **Blue encoder**
 - Turn = musical key / scale selection.
 - Click = cancel pending copy first; otherwise restore chord or cleared slot.
-- Hold a left-hand chord key + click = clear that slot if no copy is pending.
+- Hold a left-hand chord key + click = clear that slot if no copy is pending; Shift is not required. If several left-hand keys are held, the newest is selected.
 
 **Ochre encoder**
 - Turn = chord set selection.
@@ -40,7 +40,7 @@ MAESTRO has four settings screens. Encoder turns adjust the values shown in the 
 
 Only Blue, Ochre and Grey turns in this chord-editing menu re-articulate the sounding edited chord on actual value changes. Red and all encoder turns in the other three menus do not request a new strike. Clocked bass and arp playback continues normally.
 
-Shift + right-hand piano key selects the root of the selected chord chromatically. Shift + Ochre click restores the loaded progression.
+Shift + right-hand piano key selects the root of the selected chord chromatically.
 
 Hold an empty left-hand key and enter this Shift menu to silently initialize a C major triad (0 ROOT / MAJ / TRIAD / FREE), regardless of the selected key. Subsequent chord edits audition normally; releasing without editing remains silent.
 
@@ -72,7 +72,7 @@ Red single-click returns to the main menu; Red double-click toggles harmonic mut
 
 - In CHORDS mode, hold a populated left or right chord key, click Ochre to arm blinking COPY?, then tap a different left-hand destination to copy silently. The newest still-held chord is the source. The destination outline flashes three times; no further confirmation is required. Blue cancels, or the request expires after four seconds. Ordinary overlapping presses play normally.
 - Hold an empty left-hand key and hold Shift to create a C major triad silently for editing.
-- Hold a left-hand key and click Blue to clear its slot. If COPY? is pending, Blue cancels the copy instead. With no key held, Blue restores the most recently cleared slot or the selected chord.
+- Hold a left-hand key and click Blue to clear its slot (no Shift required). The outline flashes three times. If COPY? is pending, Blue cancels the copy instead. With no key held, Blue restores the most recently cleared slot or the selected chord. To restore the entire progression, select another chord set and return.
 
 ### Chord set browser
 
@@ -97,7 +97,7 @@ The main header displays the musical key (C for major, C MIN for minor, with oct
 
 | Encoder | Turn | Press |
 | --- | --- | --- |
-| Blue | Musical key (24 major/minor choices) | Restore selected chord, restore the most recently cleared slot, or cancel a pending assignment |
+| Blue | Musical key (24 major/minor choices) | Cancel armed COPY? first; with a left chord held, clear its slot (no Shift); otherwise restore most recently cleared slot or selected chord |
 | Ochre | Preset or saved progression | With a chord held: arm COPY?; otherwise single-click: browser; double-click: arm SAVE ?; click again to confirm |
 | Grey | CHORDS / MELODY | No main-menu assignment action |
 | Red | CHORD → BASS → B+CH → ARP | Single-click: playback settings; double-click: mute left chords |
@@ -201,9 +201,9 @@ Hold the physical key corresponding to an empty left-hand tile, then hold Shift 
 
 ### Clear or restore
 
-- Hold a left-hand chord key and press Blue to clear that slot when no copy is pending. If COPY? is blinking, Blue cancels the copy instead.
+- Hold a left-hand chord key and press Blue to clear that slot when no copy is pending. Shift is not required. When several left-hand keys are held, the newest is selected. The cleared tile outline flashes three times. If COPY? is blinking, Blue cancels the copy instead.
 - Press Blue with no key held to restore the most recently cleared slot to its loaded preset value. If no cleared slot is awaiting restoration, Blue restores the currently selected chord.
-- Shift + Ochre press reloads all twelve chords and slot octave offsets from the loaded progression.
+- To restore all twelve chords and slot octave offsets, select another chord set and return to the original set. Shift + Ochre press no longer restores the progression.
 
 ### Octaves
 
@@ -277,4 +277,4 @@ The `maestro` folder contains numbered JSON progression files. Back them up in d
 
 See the [README](README.md) for installation, replacement and recovery. Remove the compiled file from the `packs` directory and restart to remove the sequencer. Saved progressions are separate from the pack itself. If the loader reports a pack left out, check that there is only one installed pack with the internal name `maestro` and that your open-field/base version is compatible. If the unit will not start normally, hold Help while powering on to bypass all packs for that boot.
 
-This manual describes v164. Host renderer, last-played, deletion confirmation, mocked browser/input integration and header layout checks passed during development. A compiled v164 pack has been supplied and the maintainer reports successful hardware operation; comprehensive independent verification has not been established. The minimum compatible open-field/base release for v164, including its op1f_remove service, has not been independently established.
+This manual describes v165. Host renderer, last-played, deletion confirmation, mocked browser/input integration and header layout checks passed during development. A compiled v165 pack has been supplied and the maintainer reports successful hardware operation; comprehensive independent verification has not been established. The minimum compatible open-field/base release for v165, including its op1f_remove service, has not been independently established.
