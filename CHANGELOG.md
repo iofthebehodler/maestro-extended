@@ -1,5 +1,11 @@
 # Changelog
 
+## v160 — silent empty-slot initialization
+
+- Holding an empty left-hand tile and entering Shift chord editing initializes C major (0 ROOT / MAJ / TRIAD / FREE) without generating notes or starting bass/arpeggiator playback.
+- Subsequent chord edits use normal audition/retrigger behavior; releasing without editing remains silent, and the next key press plays normally.
+- Applies to CHORD, BASS, B+CH and ARP. All other v159 functionality and saved-state formats are retained. Successful hardware operation reported by the maintainer.
+
 ## v159 — chord copying and empty-slot editing (v157–v159)
 
 - In CHORDS mode, hold a populated left or right chord key and tap a different left-hand destination to stage a copy. The destination remains unchanged until confirmation.
