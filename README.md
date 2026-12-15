@@ -4,9 +4,9 @@ An expanded edition of Maestro, the chord and melody sequencer for the Teenage E
 
 Play complete chords with single keys, explore harmonic suggestions, build custom progressions and improvise melodies. Maestro Extended retains the original chord-set library and adds a redesigned interface, deeper chord editing and more performance options.
 
-**Release: v159** · OP-1 Field OS 1.7.3 · No compilation required
+**Development baseline: v160 · Published release: v159** · OP-1 Field OS 1.7.3 · No compilation required
 
-**v159** adds left-to-left chord copying, Ochre COPY? confirmation and initialization of empty chord slots for editing. It retains v156's note-release fix and adaptive melody mapping. The maintainer reports successful hardware testing. [Download maestro.pack (v159)](https://github.com/iofthebehodler/maestro-extended/releases/download/v159/maestro.pack). The repository root also contains the compiled pack.
+**v160** makes empty-slot initialization silent in all four playback modes while retaining normal audition on subsequent edits. It preserves v159's left-to-left copying and Ochre COPY? confirmation. The maintainer reports successful hardware testing. The compiled v160 pack is prepared for publication; the current [v159 download](https://github.com/iofthebehodler/maestro-extended/releases/download/v159/maestro.pack) remains available until publication.
 
 ## QUICK START GUIDE
 
@@ -46,7 +46,7 @@ Only Blue, Ochre and Grey turns in this chord-editing menu re-articulate the sou
 
 Shift + right-hand piano key selects the root of the selected chord chromatically. Shift + Ochre click restores the loaded progression.
 
-Hold an empty left-hand key and enter this Shift menu to initialize a C major triad (0 ROOT / MAJ / TRIAD / FREE), regardless of the selected key.
+Hold an empty left-hand key and enter this Shift menu to silently initialize a C major triad (0 ROOT / MAJ / TRIAD / FREE), regardless of the selected key. Subsequent chord edits audition normally; releasing without editing remains silent.
 
 ### 3. BASS / ARP SETTINGS MENU (PLAYBACK SETTINGS)
 
@@ -75,7 +75,7 @@ Red single-click returns to the main menu; Red double-click toggles harmonic mut
 ### Copy, create and clear chords
 
 - In CHORDS mode, hold any populated left or right chord key and tap another left-hand key. Click Ochre while COPY? blinks to commit the copy; click Blue to cancel. The destination is unchanged until confirmation.
-- Hold an empty left-hand key and hold Shift to create a C major triad for editing.
+- Hold an empty left-hand key and hold Shift to create a C major triad silently for editing.
 - Hold a left-hand key and click Blue to clear its slot. If COPY? is pending, Blue cancels the copy instead. With no key held, Blue restores the most recently cleared slot or the selected chord.
 
 ### Chord set browser
@@ -93,7 +93,7 @@ For full details on chord assignment, octave shifting, voicings and playback par
 | --- | --- | --- |
 | ![CHORDS mode](screenshots/chords.webp) | ![MELODY mode](screenshots/melody.webp) | ![Chord editing](screenshots/chord-edit.webp) |
 
-*Maintainer-supplied screenshots showing the v154 interface, representative of normal v159 operation; the screenshots predate the COPY? gesture and the reduced anchor-note brightness.*
+*Maintainer-supplied screenshots showing the v154 interface, representative of normal v160 operation; the screenshots predate the COPY? gesture and the reduced anchor-note brightness.*
 
 ## Features
 
@@ -101,7 +101,7 @@ For full details on chord assignment, octave shifting, voicings and playback par
 - **CHORDS:** twelve chord suggestions derived from the selected left-hand chord. One persistent last-played chord readout and white outline follow the most recent chord played on either side, even after release.
 - **MELODY:** chord tones on the right-hand white keys, with automatic context-aware complementary notes on the black keys, taking the key, chord and neighboring white-key pitches into account.
 - Chord extensions through the 13th, plus 19 inversion/register and voicing choices, including open, drop-2, drop-3 and spread voicings.
-- Chromatic root editing, confirmed left-to-left and right-to-left chord copying, empty-slot initialization, individual slot clearing and octave offsets.
+- Chromatic root editing, confirmed left-to-left and right-to-left chord copying, silent empty-slot initialization, individual slot clearing and octave offsets.
 - Chord, bass, arpeggio and combined bass + chord playback; strum, FEEL (humanize), hold and left-hand mute controls; nine bass and arpeggio rates from half notes to thirty-second-note triplets.
 - Original preset browser and up to 64 saved user progressions.
 - Grey turn selects CHORDS / MELODY; Ochre click confirms COPY? when pending. Red click toggles playback settings; Red double-click mutes left chords. Shift exposes contextual editing or additional playback parameters. Confirmed deletion of MINE progressions is available in the browser.
@@ -118,15 +118,15 @@ Download `maestro.pack` from the [Releases](https://github.com/iofthebehodler/ma
 
 Alternatively, the open-field installation page can accept local pack files via its pack controls.
 
-**This is a replacement, not a separate sequencer:** v159 uses the same internal `maestro` identifier as the original. Do not install both simultaneously, even under different filenames. The original v10 documentation specifies open-field 0.14 or later; the minimum compatible release for v159 has not been independently established. Use a compatible, up-to-date open-field/base installation and consult the release notes for tested versions.
+**This is a replacement, not a separate sequencer:** v160 uses the same internal `maestro` identifier as the original. Do not install both simultaneously, even under different filenames. The original v10 documentation specifies open-field 0.14 or later; the minimum compatible release for v160 has not been independently established. Use a compatible, up-to-date open-field/base installation and consult the release notes for tested versions.
 
 If startup fails, hold the Help (speech bubble) key while powering on to start without packs. You can then remove or replace the file in disk mode. Back up your progressions before changing versions; newer chord and voicing options may not be understood by the original pack. v118 introduced new rate IDs, so recheck saved bass and arpeggiator rates when upgrading from v117 or earlier.
 
 ## Documentation
 
-- [User manual](MANUAL.md) — v159 controls, chord editing, performance modes and saving.
+- [User manual](MANUAL.md) — v160 controls, chord editing, performance modes and saving.
 - [Changelog](CHANGELOG.md) — changes from the original v10 baseline.
-- [Modification source](modifications/README.md) — selected implementation excerpts and graphics components. These historical excerpts do not reflect all v159 changes and are not a complete buildable source tree for Maestro.
+- [Modification source](modifications/README.md) — selected implementation excerpts and graphics components. These historical excerpts do not reflect all v160 changes and are not a complete buildable source tree for Maestro.
 
 ## Credits and project scope
 
